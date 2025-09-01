@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Utopia</title>
+<!-- site nav styles (desktop + mobile) -->
+<link rel="stylesheet" href="./nav.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" />
+<style>html,body{font-family:'Lato',sans-serif!important}</style>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    html, body {
+        width: 100%;
+        height: 100%;
+        background: #888;
+        color: #fff;
+        background-image: url('g.png');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+    }
+
+    body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        margin: 20px 0;
+        text-align: center;
+    }
+
+    .container {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 20px;
+        width: 100%;
+        height: calc(100vh - 80px); /* Full screen minus heading */
+        padding: 20px;
+    }
+
+    /* Common box styles */
+    a.box {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        background: rgba(129, 128, 128, 0.521);
+        border-radius: 20px;
+        text-decoration: none;
+        color: white;
+        overflow: hidden;
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+        width: 100%;
+        height: 100%;
+    }
+
+    .box-content {
+        padding: 20px;
+    }
+
+    .left-box {
+        height: 100%; /* Takes full height of its column */
+    }
+
+    .right-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr; /* Two rows */
+        gap: 20px;
+        height: 100%;
+    }
+
+    .right-box {
+        height: 100%;
+    }
+
+    .right-box.large {
+        grid-column: span 2; /* Bottom box spans both columns */
+    }
+
+    .box-text {
+        font-size: 0.8rem;
+        line-height: 1.4;
+    }
+
+    /* Hover effect */
+    a.box:hover {
+        transform: scale(1.03);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Fade-in animation for entry */
+    a.box {
+        opacity: 0;
+        animation: fadeIn 1s forwards;
+    }
+
+    .left-box { animation-delay: 0.2s; }
+    .right-box:nth-child(1) { animation-delay: 0.4s; }
+    .right-box:nth-child(2) { animation-delay: 0.6s; }
+    .right-box.large { animation-delay: 0.8s; }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Mobile responsive adjustments */
+    @media (max-width: 900px) {
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 200%;
+            padding: 10px;
+            height: auto;
+        }
+
+        .left-box,
+        .right-box {
+            height: auto;
+            min-height: 200px;
+        }
+
+        .right-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .right-box.large {
+            grid-column: span 1;
+            min-height: 200px;
+        }
+
+        .box-content {
+            padding: 15px;
+        }
+
+        .box-text {
+            font-size: 0.9rem;
+        }
+    }
+
+    /* hide desktop nav on small screens, show mobile toggle instead */
+    @media (max-width: 899px) {
+      .nav { display: none !important; }
+    }
+
+    /* Mobile nav (glass) */
+    #mobileNavToggle{position:fixed;top:14px;right:14px;z-index:2200;width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.10);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px) saturate(120%);-webkit-backdrop-filter:blur(8px) saturate(120%);cursor:pointer;box-shadow:0 6px 18px rgba(8,10,15,0.45)}
+    #mobileNavToggle .bar{width:22px;height:2px;background:rgba(255,255,255,0.9);border-radius:2px}
+    #mobileNavOverlay{position:fixed;inset:0;background:linear-gradient(rgba(6,6,6,0.55),rgba(6,6,6,0.72));z-index:2100;display:none;align-items:center;justify-content:center;padding:24px}
+    #mobileNavOverlay.open{display:flex}
+    .mobile-nav-panel{width:92%;max-width:420px;border-radius:16px;padding:18px;background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.12);box-shadow:0 10px 30px rgba(8,10,15,0.55);backdrop-filter:blur(12px);display:flex;flex-direction:column;gap:10px}
+    .mobile-nav{color:#fff;display:flex;flex-direction:column;gap:10px;align-items:stretch}
+    .mobile-nav .nav-item{color:#fff;text-decoration:none;font-weight:700;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04);display:flex;justify-content:space-between;align-items:center}
+    .mobile-nav .dropdown-menu{display:none;flex-direction:column;gap:8px;margin-top:8px;padding:10px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04)}
+    .mobile-nav .dropdown.open .dropdown-menu{display:flex}
+    .mobile-nav .close-btn{margin-top:6px;align-self:center;padding:8px 14px;border-radius:12px;background:rgba(255,255,255,0.04);color:#fff;font-weight:700;border:1px solid rgba(255,255,255,0.06)}
+    @media(min-width:900px){#mobileNavToggle,#mobileNavOverlay{display:none!important}}
+
+    /* ensure the UTOPIA heading clears the navigation */
+    h1 { margin-top: 88px; }
+    @media (max-width: 899px) {
+      h1 { margin-top: 56px; }
+    }
+  </style>
+</head>
+<body>
+<!-- Desktop navigation (same structure used elsewhere) -->
+<div class="nav" role="navigation" aria-label="Main navigation">
+  <div class="badgem">
+    <a href="index.html" class="latest-integration-just">Zydhney</a>
+  </div>
+  <div class="nav-elements">
+    <!-- Add Utopia to desktop nav -->
+    <a href="Utopia.html" class="latest-integration-just">Utopia</a>
+    <div class="features-parent">
+      <div class="latest-integration-just">Utopia</div>
+      <img class="caret-down-1-icon" alt="" src="caret-down 1.svg">
+    </div>
+    <a href="PORDUCTL.html" class="latest-integration-just">Products</a>
+    <div class="features-parent">
+      <div class="features-parent dropdown">
+        <div class="latest-integration-just">Wallets</div>
+        <img class="caret-down-1-icon" alt="" src="caret-down 2.svg">
+        <div class="dropdown-menu input">
+          <button class="dropdown-item value">Taprobane</button>
+          <button class="dropdown-item value">Bi-fold</button>
+          <button class="dropdown-item value">The Bat</button>
+        </div>
+      </div>
+    </div>
+    <div class="latest-integration-just">Blog</div>
+    <a href="aboutus.html" class="latest-integration-just">About Us</a>
+  </div>
+</div>
+
+  <!-- Mobile toggle + overlay (visible on small screens) -->
+  <button id="mobileNavToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNavOverlay"><span class="bar" aria-hidden="true"></span></button>
+  <div id="mobileNavOverlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="mobile-nav-panel" role="presentation">
+      <nav class="mobile-nav" role="navigation" aria-label="Mobile menu">
+        <a class="nav-item" href="index.html">Zydhney</a>
+        <!-- Add Utopia to mobile nav -->
+        <a class="nav-item" href="Utopia.html">Utopia</a>
+        <a class="nav-item" href="PORDUCTL.html">Products</a>
+        <div class="dropdown">
+          <button class="nav-item" type="button" aria-expanded="false">Wallets <span class="caret">▾</span></button>
+          <div class="dropdown-menu" role="menu" aria-hidden="true">
+            <a class="nav-item" href="product.html">Taprobane</a>
+            <a class="nav-item" href="product.html">Bi-fold</a>
+            <a class="nav-item" href="product.html">The Bat</a>
+          </div>
+        </div>
+        <a class="nav-item" href="lp.html">Privacy Policy</a>
+        <a class="nav-item" href="tc.html">Terms &amp; Conditions</a>
+        <a class="nav-item" href="aboutus.html">About Us</a>
+        <button id="mobileNavClose" class="close-btn">Close</button>
+      </nav>
+    </div>
+  </div>
+
+<h1>UTOPIA</h1>
+
+<div class="container">
+    <!-- Left big box -->
+    <a href="page1.html" class="box left-box">
+        <div class="box-content">
+            <img src="w.png" alt="Nature" style="width:100%;border-radius:12px 12px 0 0;">
+            <p class="box-text">"Nature is the beautiful and diverse world around us, filled with forests, rivers, mountains, animals, and plants.
+            It provides us with clean air, water, food, and peace. From the rustling of leaves to the colors of a sunset, nature reminds us of the Earth's harmony and the importance of protecting it."</p>
+        </div>
+    </a>
+
+    <!-- Right side grid -->
+    <div class="right-grid">
+        <a href="page2.html" class="box right-box">
+            <div class="box-content">
+                <img src="b.png" alt="Forest" style="width:100%;border-radius:12px 12px 0 0;">
+                <p class="box-text">"Nature is the beautiful and diverse world around us, filled with forests, rivers, mountains, animals, and plants.
+            It provides us with clean air, water, food, and peace. From the rustling of leaves to the colors of a sunset, nature reminds us of the Earth's harmony and the importance of protecting it."</p>
+            </div>
+        </a>
+
+
+        <a href="page3.html" class="box right-box">
+            <div class="box-content">
+                <img src="c.png" alt="River" style="width:100%;border-radius:12px 12px 0 0;">
+                <p class="box-text">"Nature is the beautiful and diverse world around us, filled with forests, rivers, mountains, animals, and plants.
+            It provides us with clean air, water, food, and peace. From the rustling of leaves to the colors of a sunset, nature reminds us of the Earth's harmony and the importance of protecting it."</p>
+                
+            </div>
+        </a>
+
+
+        <a href="page4.html" class="box right-box large">
+            <div class="box-content">
+                <img src="d.png" alt="Sunset" style="width:100%;border-radius:12px 12px 0 0;">
+                <p class="box-text">"Nature is the beautiful and diverse world around us, filled with forests, rivers, mountains, animals, and plants.
+                It provides us with clean air, water, food, and peace. From the rustling of leaves to the colors of a sunset, nature reminds us of the Earth's harmony and the importance of protecting it."</p>
+            </div>
+        </a>
+    </div>
+</div>
+
+<!-- Mobile nav script (same behavior as other pages) -->
+<script>
++(function(){
+  var t = document.getElementById('mobileNavToggle'),
+      o = document.getElementById('mobileNavOverlay'),
+      c = document.getElementById('mobileNavClose');
+  if(!t||!o) return;
+  function open(){ o.classList.add('open'); o.setAttribute('aria-hidden','false'); t.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden' }
+  function close(){ o.classList.remove('open'); o.setAttribute('aria-hidden','true'); t.setAttribute('aria-expanded','false'); document.body.style.overflow=''; o.querySelectorAll('.dropdown.open').forEach(function(d){ d.classList.remove('open'); var b=d.querySelector('button'); if(b) b.setAttribute('aria-expanded','false') }) }
+  t.addEventListener('click', function(){ o.classList.contains('open')?close():open() });
+  c && c.addEventListener('click', close);
+  o.addEventListener('click', function(e){ if(e.target===o) close() });
+  o.addEventListener('click', function(e){ var btn = e.target.closest('.dropdown>button'); if(!btn) return; var p = btn.parentElement; var isOpen = p.classList.toggle('open'); var menu = p.querySelector('.dropdown-menu'); if(menu) menu.setAttribute('aria-hidden', !isOpen); btn.setAttribute('aria-expanded', isOpen); });
+})();
+</script>
+</body>
+</html>

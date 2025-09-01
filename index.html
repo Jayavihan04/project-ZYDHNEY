@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html>
+<head>
+  	<meta charset="utf-8">
+  	<meta name="viewport" content="initial-scale=1, width=device-width">
+  	
+  	
+  	<link rel="stylesheet" href="./global.css" />
+  	<link rel="stylesheet"  href="./index.css" />
+  	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap" />
+  	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" />
+  	<link rel="stylesheet" href="./nav.css" />
+	<!-- Load Lato and force it site-wide -->
+	<style>html,body{font-family:'Lato',sans-serif!important}</style>
+	<!-- Mobile navigation styles (glassmorphism) -->
+	<style>
+	  /* Glassy hamburger */
+	  #mobileNavToggle {
+		position: fixed;
+		top: 14px;
+		right: 14px;
+		z-index: 2200;
+		width: 48px;
+		height: 48px;
+		border-radius: 12px;
+		background: rgba(255,255,255,0.06);
+		border: 1px solid rgba(255,255,255,0.10);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		backdrop-filter: blur(8px) saturate(120%);
+		-webkit-backdrop-filter: blur(8px) saturate(120%);
+		cursor: pointer;
+		box-shadow: 0 6px 18px rgba(8,10,15,0.45);
+	  }
+	  #mobileNavToggle .bar {
+		width: 22px;
+		height: 2px;
+		background: rgba(255,255,255,0.9);
+		box-shadow: 0 -6px 0 0 rgba(255,255,255,0.9), 0 6px 0 0 rgba(255,255,255,0.9);
+		display: block;
+		border-radius: 2px;
+	  }
+
+	  /* Dim backdrop behind the glass card */
+	  #mobileNavOverlay {
+		position: fixed;
+		inset: 0;
+		background: linear-gradient(rgba(6,6,6,0.55), rgba(6,6,6,0.72));
+		z-index: 2100;
+		display: none;
+		align-items: center;
+		justify-content: center;
+		padding: 24px;
+		backdrop-filter: none;
+	  }
+	  #mobileNavOverlay.open { display: flex; }
+
+	  /* Frosted glass panel that holds the navigation */
+	  .mobile-nav-panel {
+		width: 92%;
+		max-width: 420px;
+		border-radius: 16px;
+		padding: 18px;
+		background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+		border: 1px solid rgba(255,255,255,0.12);
+		box-shadow: 0 10px 30px rgba(8,10,15,0.55);
+		backdrop-filter: blur(12px) saturate(140%);
+		-webkit-backdrop-filter: blur(12px) saturate(140%);
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	  }
+
+	  .mobile-nav {
+		color: #fff;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		align-items: stretch;
+		text-align: left;
+	  }
+
+	  .mobile-nav .nav-item {
+		color: #fff;
+		text-decoration: none;
+		font-weight: 700;
+		padding: 12px 14px;
+		border-radius: 12px;
+		background: rgba(255,255,255,0.02);
+		border: 1px solid rgba(255,255,255,0.04);
+		transition: transform .12s ease, background .12s ease;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	  }
+	  .mobile-nav .nav-item:hover {
+		background: rgba(255,255,255,0.06);
+		transform: translateY(-3px);
+	  }
+	  .mobile-nav .nav-item .caret {
+		opacity: 0.85;
+		font-size: 14px;
+		margin-left: 8px;
+	  }
+
+	  /* Dropdown submenus styled as nested frosted blocks */
+	  .mobile-nav .dropdown-menu {
+		display: none;
+		flex-direction: column;
+		gap: 8px;
+		margin-top: 8px;
+		padding: 10px;
+		border-radius: 10px;
+		background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+		border: 1px solid rgba(255,255,255,0.04);
+	  }
+	  .mobile-nav .dropdown.open .dropdown-menu { display: flex; }
+	  .mobile-nav .dropdown .dropdown-menu .nav-item {
+		padding-left: 12px;
+		font-weight: 600;
+		background: rgba(255,255,255,0.015);
+	  }
+
+	  .mobile-nav .close-btn {
+		margin-top: 6px;
+		align-self: center;
+		padding: 8px 14px;
+		border-radius: 12px;
+		background: rgba(255,255,255,0.04);
+		color: #fff;
+		font-weight: 700;
+		border: 1px solid rgba(255,255,255,0.06);
+	  }
+
+	  @media(min-width:900px){
+		/* hide mobile toggle on larger screens */
+		#mobileNavToggle, #mobileNavOverlay { display: none !important; }
+	  }
+	</style>
+</head>
+<body>
+    
+
+
+ <body>
+
+ 
+
+   <div class="desktop-ui"> 
+<div class="container">
+
+<video autoplay muted loop playsinline class="bg-video">
+  <source src="H1.mp4" type="video/mp4">
+</video>
+
+    <div class="slide-169-2">
+      
+
+
+<!-- Navigation Menu Start -->
+<div class="nav">
+  <div class="badgem">
+    <a href="index.html" class="latest-integration-just">Zydhney</a>
+  </div>
+  <div class="nav-elements">
+    <div class="features-parent">
+      <a href="Utopia.html" class="latest-integration-just">Utopia</a>
+      <img class="caret-down-1-icon" alt="" src="caret-down 1.svg">
+    </div>
+    <a href="PORDUCTL.html" class="latest-integration-just">Products</a>
+    <div class="features-parent">
+      <div class="features-parent dropdown">
+        <div class="latest-integration-just">Wallets</div>
+        <img class="caret-down-1-icon" alt="" src="caret-down 2.svg">
+        <div class="dropdown-menu input">
+          <button class="dropdown-item value">Taprobane</button>
+          <button class="dropdown-item value">Bi-fold</button>
+          <button class="dropdown-item value">The Bat</button>
+        </div>
+      </div>
+    </div>
+    <div class="latest-integration-just">Blog</div>
+    <a href="aboutus.html" class="latest-integration-just">About Us</a>
+  </div>
+</div>
+<!-- Navigation Menu End -->
+
+
+
+      <div class="zydhney-wrapper">
+        <div class="zydhney">ZYDHNEY</div>
+      </div>
+
+      <div class="bottem-section">   
+        <div class="every-leather-piece-we-create-parent">
+          <div class="every-leather-piece-container">
+            <p class="every-leather-piece"> Every leather piece we create is a symbol of craftsmanship, quality, and timeless style.</p>
+            <p class="handcrafted-with-precision"> Handcrafted with precision using premium materials, our products are designed to last and to impress.</p>
+          </div>
+          <div class="rectangle-parent">
+            
+            <div class="group-child"></div>
+            <a href="nextpage.html">
+  <div class="btn">CONTINUE</div>
+</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+</div>
+
+   <div class="Mobile-ui"> 
+    <!-- mobile nav toggle (hamburger) -->
+    <button id="mobileNavToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNavOverlay">
+      <span class="bar" aria-hidden="true"></span>
+    </button>
+
+    <!-- mobile overlay (hidden by default) -->
+    <div id="mobileNavOverlay" role="dialog" aria-modal="true" aria-hidden="true">
+      <!-- frosted glass panel -->
+      <div class="mobile-nav-panel" role="presentation">
+        <nav class="mobile-nav" role="navigation" aria-label="Mobile menu">
+          <a href="index.html" class="nav-item">Zydhney</a>
+          <a href="Utopia.html" class="nav-item">Utopia</a>
+          <a href="PORDUCTL.html" class="nav-item">Products</a>
+
+          <div class="dropdown" data-toggle="wallets">
+            <button class="nav-item" type="button" aria-expanded="false">
+              Wallets <span class="caret">▾</span>
+            </button>
+            <div class="dropdown-menu" role="menu" aria-hidden="true">
+              <a class="nav-item" href="product.html">Taprobane</a>
+              <a class="nav-item" href="product.html">Bi-fold</a>
+              <a class="nav-item" href="product.html">The Bat</a>
+            </div>
+          </div>
+
+          <a href="#" class="nav-item">Blog</a>
+
+          <div class="dropdown" data-toggle="legal">
+            <button class="nav-item" type="button" aria-expanded="false">
+              Legal <span class="caret">▾</span>
+            </button>
+            <div class="dropdown-menu" role="menu" aria-hidden="true">
+              <a class="nav-item" href="lp.html">Privacy Policy</a>
+              <a class="nav-item" href="tc.html">Terms &amp; Conditions</a>
+            </div>
+          </div>
+
+          <a href="aboutus.html" class="nav-item">About Us</a>
+          <button class="close-btn" id="mobileNavClose">Close</button>
+        </nav>
+      </div>
+    </div>
+
+<video autoplay muted loop playsinline class="bg-video">
+  <source src="H1.mp4" type="video/mp4">
+</video>
+
+<div class="iphone-14-15-pro-max-5M">
+<div class="badgem-parentM">
+<div class="badgemM">
+ </div>
+<div class="badgemM">
+ </div>
+</div>
+<div class="zydhney-wrapperM">
+<div class="zydhneyM">ZYDHNEY</div>
+</div>
+<div class="bottem"> 
+<div class="every-leather-piece-we-create-parentM">
+<div class="every-leather-piece-containerM">
+<p class="every-leather-pieceM"> Every leather piece we create is a symbol of craftsmanship, quality, and timeless style.</p>
+ </div>
+<div class="continue-wrapperM">
+  
+                      <a href="nextpage.html">
+  <div class="btn">CONTINUE</div>
+</a>
+</div>
+</div>
+</div>
+</div>
+
+</body>
+
+  	
+<!-- mobile nav script -->
+<script>
+  (function(){
+    var toggle = document.getElementById('mobileNavToggle');
+    var overlay = document.getElementById('mobileNavOverlay');
+    var closeBtn = document.getElementById('mobileNavClose');
+    if (!toggle || !overlay) return;
+
+    function openMenu(){
+      overlay.classList.add('open');
+      overlay.setAttribute('aria-hidden','false');
+      toggle.setAttribute('aria-expanded','true');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenu(){
+      overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden','true');
+      toggle.setAttribute('aria-expanded','false');
+      document.body.style.overflow = '';
+      // close any open dropdowns
+      overlay.querySelectorAll('.dropdown.open').forEach(function(d){ d.classList.remove('open'); var b = d.querySelector('button'); if(b) b.setAttribute('aria-expanded','false'); });
+    }
+
+    toggle.addEventListener('click', function(){ overlay.classList.contains('open') ? closeMenu() : openMenu(); });
+    closeBtn && closeBtn.addEventListener('click', closeMenu);
+    overlay.addEventListener('click', function(e){
+      if (e.target === overlay) closeMenu();
+    });
+
+    // dropdown toggles inside overlay
+    overlay.addEventListener('click', function(e){
+      var btn = e.target.closest('.dropdown > button');
+      if (!btn) return;
+      var parent = btn.parentElement;
+      var isOpen = parent.classList.toggle('open');
+      var menu = parent.querySelector('.dropdown-menu');
+      if(menu) menu.setAttribute('aria-hidden', !isOpen);
+      btn.setAttribute('aria-expanded', isOpen);
+    });
+  })();
+</script>
+
+</body>
+</html>

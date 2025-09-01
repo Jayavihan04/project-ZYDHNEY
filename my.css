@@ -1,0 +1,1298 @@
+:root {
+  /* Default (keeps current behavior if not overridden) */
+  --thred-top-desktop: -135px;
+  --lether-top-desktop: -20px;
+}
+
+.video-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  z-index: -11;
+}
+
+ #bgVideo {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 100%;
+      transform: translate(-50%, -50%);
+      z-index: -100;
+      object-fit: cover;
+    }
+
+.overlay5 {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+       z-index: 0;
+    }
+
+    .container5 {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 22%;
+       align-items: center;
+      text-align: center;
+      padding: 20px;
+      max-width: 1200px;
+      z-index: 1;
+    }
+
+    /* SLIDER BASE */
+    .slider {
+      position: relative;
+       width: 350px;
+      height: 300px;
+      overflow: hidden;
+    }
+
+.slider img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 250px;
+  height: 300px;
+  object-fit: contain;
+  transition: transform 0.5s ease, opacity 0.5s ease, filter 0.5s ease;
+  opacity: 0;
+  filter: blur(5px) brightness(0.6);
+  z-index: 1;
+  pointer-events: none; /* 👈 disable clicks by default */
+}
+
+.slider img.active,
+.slider img.second,
+.slider img.third {
+  pointer-events: auto; /* 👈 only these can be clicked */
+}
+/* Main (biggest) */
+.slider img.active {
+  width: 280px;   /* bigger */
+  height: 340px;
+  opacity: 1;
+  filter: blur(0) brightness(1);
+  z-index: 3;
+}
+
+/* Medium */
+.slider img.second {
+  width: 240px;
+  height: 300px;
+  opacity: 0.8;
+  transform: translateY(40px);
+  z-index: 2;
+}
+
+/* Smallest */
+.slider img.third {
+  width: 200px;
+  height: 260px;
+  opacity: 0.6;
+  transform: translateY(80px);
+  z-index: 1;
+}
+
+
+    /* CONTROLS */
+    .controls {
+      margin-top: 5px;
+      margin-left: -80px;
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      z-index: 10;
+      position: relative;
+    }
+
+    .btn {
+      background: #333;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+    }
+
+    /* Lightbox overlay */
+.lightbox {
+  display: none; /* hidden by default */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.85);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+/* Big image */
+.lightbox img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  animation: zoomIn 0.3s ease;
+}
+
+/* Close button */
+.lightbox .close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 40px;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* Zoom animation */
+@keyframes zoomIn {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+
+/* main product start ------------------------------------------------------------------------------------------------------------------------------------------ */
+
+
+.po {
+  width: 17%;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 13%; /* default for big screens */
+  display: block;
+}
+
+/* Dropdown styles */
+.dropdown-wrap {
+  position: absolute;
+  top: 6vh;
+  right: 6vw;
+  z-index: 10;
+}
+.img-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: inline-block;
+}
+.img-btn img {
+  display: block;
+  width: clamp(32px, 4vw, 48px);
+  height: auto;
+}
+/* dropdown styles removed (you will add your own) */
+
+.dropdown-list {
+  position: fixed;      /* fixed to viewport */
+  top: 0;               /* stick to top */
+  left: 0;              /* stick to left */
+  height: 100vh;        /* full screen height */
+  width: 260px;         /* sidebar width */
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  border-right: 1px solid rgba(255,255,255,0.18);
+  box-shadow: 6px 0 20px rgba(0,0,0,0.45);
+  padding: 20px;
+  list-style: none;
+  margin: 0;
+  z-index: 12000;
+  transform: translateX(-100%);  /* hidden off-screen */
+  transition: transform 0.35s ease;
+  overflow-y: auto;
+}
+
+/* When visible */
+.dropdown-list.open {
+  transform: translateX(0);
+}
+
+/* List items inside */
+.dropdown-list li a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  background: rgba(255,255,255,0.05);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.dropdown-list li a:hover {
+  background: rgba(255,255,255,0.18);
+  transform: translateX(5px);
+}
+
+/* Slight hover highlight keeping previous look */
+.dropdown-list li a:hover {
+  background: rgba(255,255,255,0.03);
+}
+
+/* Responsive: reduce thumb size on small screens */
+@media (max-width: 480px) {
+  .dropdown-thumb { width: 34px; height: 34px; }
+  .dropdown-list li a { gap: 8px; padding: 8px; }
+}
+
+/* For screens 1000px and smaller */
+@media (max-width: 3000px) {
+  .po {
+    margin-top: 25%;
+  }
+}
+
+/* For screens 1000px and smaller */
+@media (max-width: 2000px) {
+  .po {
+    margin-top: 12%;
+  }
+}
+
+@media (max-width: 1500px) {
+  .po {
+    margin-top: 19%;
+  }
+}
+
+
+ 
+/* For screens 1000px and smaller */
+@media (max-width: 1000px) {
+  .po {
+    margin-top: 20%;
+  }
+}
+
+
+
+
+/* For screens 400px and smaller */
+@media (max-width: 500px) {
+  .po {
+    margin-top: 70%;
+              transform: scale(3.1); /* 80% of original size */
+
+  }
+}
+ 
+
+/* main product end ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
+
+
+
+
+/* thred ------------------------------------------------------------------------------------------------------------------------------------------ */
+
+.thred {
+    display: block;
+    width: 433px;
+    height: 96px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.thred img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Fills the button area */
+    border-radius: 8px; /* Optional rounded corners */
+}
+
+.thred {
+position: absolute;
+/* use variable so desktop value can be overridden */
+top: var(--thred-top-desktop);
+left: 4%;
+
+}
+
+/* For screens 1000px and smaller */
+@media (max-width: 3000px) {
+  .thred {
+    margin-top: 25%;
+  }
+}
+
+/* For screens 1000px and smaller */
+@media (max-width: 2000px) {
+  .thred {
+    margin-top: 12%;
+  }
+}
+
+
+/* For screens 1000px and smaller */
+@media (max-width: 1500px) {
+  .thred {
+    margin-top: 19%;
+  }
+}
+
+
+ 
+/* For screens 1000px and smaller */
+@media (max-width: 1000px) {
+  .thred {
+    margin-top: 20%;
+  }
+}
+
+
+
+
+/* For screens 400px and smaller */
+@media (max-width: 500px) {
+  .thred {
+    margin-top: 70%;
+              transform: scale(4.1); /* 80% of original size */
+
+  }
+}
+ 
+
+/* thred end ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
+
+
+/* lether ------------------------------------------------------------------------------------------------------------------------------------------ */
+
+.lether {
+    display: block;
+    width: 433px;
+    height: 96px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.lether img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Fills the button area */
+    border-radius: 8px; /* Optional rounded corners */
+}
+
+.lether {
+position: absolute;
+/* use variable so desktop value can be overridden */
+top: var(--lether-top-desktop);
+left: 4%;
+
+}
+
+/* For screens 1500px and smaller */
+@media (max-width: 3000px) {
+  .lether {
+    margin-top: 25%;
+  }
+}
+
+/* For screens 1000px and smaller */
+@media (max-width: 2500px) {
+  .lether {
+    margin-top: 17%;
+    width: 25%;
+  }
+}
+
+/* For screens 1000px and smaller */
+@media (max-width: 2000px) {
+  .lether {
+    margin-top: 12%;
+    width: 25%;
+  }
+}
+
+
+/* For screens 1000px and smaller */
+@media (max-width: 1500px) {
+  .lether {
+    margin-top: 17%;
+    width: 25%;
+  }
+}
+
+/* For screens 1000px and smaller */
+@media (max-width: 1500px) {
+  .lether {
+    margin-top: 40%;
+  }
+}
+
+/* For screens 1000px and smaller */
+@media (max-width: 1200px) {
+  .lether {
+    margin-top: 20%;
+  }
+}
+
+
+
+/* For screens 400px and smaller */
+@media (max-width: 500px) {
+  .lether {
+    margin-top: 130%;
+    
+          transform: scale(0.8); /* 80% of original size */
+          transform-origin: top center; /* Keeps it aligned */
+
+   }
+   
+.lether {
+    display: block;
+    width: 433px;
+    height: 96px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.lether {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Fills the button area */
+    border-radius: 8px; /* Optional rounded corners */
+}
+
+.lether {
+position: absolute;
+top: 260px;
+left: 1%;
+}
+ 
+}
+
+
+
+/* lether end ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
+
+
+
+/* pay ------------------------------------------------------------------------------------------------------------------------------------------ */
+
+ 
+
+.pay {
+position: absolute;
+top: -10%;
+left: 70%;
+width: 433px;
+height: 96px;
+
+}
+.pay{
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 13%; /* default for big screens */
+  display: block;
+}
+
+.pay img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Fills the button area */
+    border-radius: 8px; /* Optional rounded corners */
+}
+
+/* For screens 1500px and smaller */
+@media (max-width: 3000px) {
+  .pay {
+    margin-top: 25%;
+  }
+}
+
+/* For screens 1000px and smaller */
+@media (max-width: 2500px) {
+  .pay {
+    margin-top: 17%;
+    width: 25%;
+  }
+}
+
+/* For screens 1000px and smaller */
+@media (max-width: 2000px) {
+  .pay {
+    margin-top: 12%;
+    width: 25%;
+  }
+}
+
+
+/* For screens 1000px and smaller */
+@media (max-width: 1500px) {
+  .pay {
+    margin-top: 17%;
+    width: 25%;
+  }
+}
+
+/* For screens 1000px and smaller */
+@media (max-width: 1500px) {
+  .pay {
+    margin-top: 40%;
+  }
+}
+
+/* For screens 1000px and smaller */
+@media (max-width: 1200px) {
+  .pay {
+    margin-top: 20%;
+  }
+}
+
+
+
+/* For screens 400px and smaller */
+@media (max-width: 500px) {
+  .pay {
+    margin-top: 130%;
+    
+          transform: scale(0.8); /* 80% of original size */
+          transform-origin: top center; /* Keeps it aligned */
+
+   }
+   
+.pay {
+    display: block;
+    width: 433px;
+    height: 96px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.pay {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Fills the button area */
+    border-radius: 8px; /* Optional rounded corners */
+}
+
+.pay {
+position: absolute;
+top: 260px;
+left: 1%;
+}
+ 
+}
+
+
+
+/* pay end ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
+
+
+
+/* name ------------------------------------------------------------------------------------------------------------------------------------------ */
+
+.name {
+    display: block;
+    width: 433px;
+    height: 96px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.name img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Fills the button area */
+    border-radius: 8px; /* Optional rounded corners */
+}
+
+.name {
+position: absolute;
+top: 110px;
+left: 5%;
+
+}
+
+/* For screens 3000px and smaller */
+@media (max-width: 3000px) {
+  .poo {
+    margin-top: 25%;
+  }
+}
+
+/* For screens 2000px and smaller */
+@media (max-width: 2500px) {
+  .poo {
+    margin-top: 17%;
+    width: 1%;
+      transform: scale(0.8); /* 80% of original size */
+    transform-origin: top center; /* Keeps it aligned */
+  }
+}
+
+/* For screens 2000px and smaller */
+@media (max-width: 2000px) {
+  .poo {
+    margin-top: 14%;
+    width: 1%;
+      transform: scale(0.8); /* 80% of original size */
+    transform-origin: top center; /* Keeps it aligned */
+  }
+}
+
+
+/* For screens 2000px and smaller */
+@media (max-width: 1500px) {
+  .poo {
+    margin-top: 17%;
+    width: 1%;
+      transform: scale(0.8); /* 80% of original size */
+    transform-origin: top center; /* Keeps it aligned */
+  }
+}
+
+/* For screens 1000px and smaller */
+@media (max-width: 1000px) {
+  .poo {
+    margin-top:10%;
+          transform: scale(0.6); /* 80% of original size */
+
+  }
+}
+
+/* For screens 1000px and smaller */
+@media (max-width: 500px) {
+  .poo {
+    margin-top:100%;
+          transform: scale(0.7); /* 80% of original size */
+
+  }
+}
+
+/* Default (desktop/tablet) */
+.poo {
+  position: absolute;
+  top: 100px; /* move down */
+  left: 30px; /* move right */
+  display: flex;
+  gap: 17%;
+}
+
+/* Mobile override */
+@media (max-width: 768px) {
+  .poo {
+    top: 200px; /* <-- change this value for mobile */
+  }
+}
+
+
+.IMG {
+        position: fixed;
+        top: 60%;
+        left: 28px;
+        bottom: 32px;
+        z-index: 12000;
+        min-width: 160px;
+        padding: 16px 22px;
+        font-size: 16px;
+        line-height: 1;
+       
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+
+      @media (max-width: 768px) {
+  .IMG {
+    display: none;
+  }
+}
+
+
+.video-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.video-container video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.desktop-video {
+  display: block;
+}
+
+.mobile-video {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .desktop-video {
+    display: none;
+  }
+
+  .mobile-video {
+    display: block;
+  }
+}
+
+
+.video-container video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.desktop-video {
+  display: block;
+}
+
+.mobile-video {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .desktop-video {
+    display: none;
+  }
+
+  .mobile-video {
+    display: block;
+  }
+}
+
+/* Desktop override: adjust these values to your preferred top positions for desktop screens */
+@media (min-width: 769px) {
+  :root {
+    --thred-top-desktop: 20px;   /* <-- new top for .thred on desktop */
+    --lether-top-desktop: 60px;  /* <-- new top for .lether on desktop */
+  }
+}
+
+/* Disable page scrolling */
+html, body {
+  overflow: hidden !important;
+  height: 100% !important;
+}
+
+/* Helper class if you want to re-enable scrolling via JS:
+   document.body.classList.add('allow-scroll');
+   document.body.classList.remove('allow-scroll');
+*/
+.allow-scroll {
+  overflow: auto !important;
+  height: auto !important;
+}
+
+/* Ensure payment image button is hidden on small screens (stronger specificity & !important) */
+@media (max-width: 768px) {
+  /* target the button inside .pay, any .img-btn and button.img-btn to cover cases */
+  .pay .img-btn,
+  .img-btn,
+  button.img-btn {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    opacity: 0 !important;
+    height: 0 !important;
+    width: 0 !important;
+  }
+
+  /* if .pay container itself was repositioned/displayed, keep it non-interactive on mobile */
+  .pay {
+    pointer-events: none !important;
+  }
+}
+/* For screens 1000px and smaller */
+@media (max-width: 1500px) {
+  .thred {
+    margin-top: 19%;
+  }
+}
+
+
+ 
+/* For screens 1000px and smaller */
+@media (max-width: 1000px) {
+  .thred {
+    margin-top: 20%;
+  }
+}
+
+
+
+
+/* For screens 400px and smaller */
+@media (max-width: 500px) {
+  .thred {
+    margin-top: 70%;
+              transform: scale(4.1); /* 80% of original size */
+
+  }
+}
+ 
+
+/* thred end ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
+
+
+/* lether ------------------------------------------------------------------------------------------------------------------------------------------ */
+
+.lether {
+    display: block;
+    width: 433px;
+    height: 96px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.lether img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Fills the button area */
+    border-radius: 8px; /* Optional rounded corners */
+}
+
+.lether {
+position: absolute;
+/* use variable so desktop value can be overridden */
+top: var(--lether-top-desktop);
+left: 4%;
+
+}
+
+/* For screens 1500px and smaller */
+@media (max-width: 3000px) {
+  .lether {
+    margin-top: 25%;
+  }
+}
+
+/* For screens 1000px and smaller */
+@media (max-width: 2500px) {
+  .lether {
+    margin-top: 17%;
+    width: 25%;
+  }
+}
+
+/* For screens 1000px and smaller */
+@media (max-width: 2000px) {
+  .lether {
+    margin-top: 12%;
+    width: 25%;
+  }
+}
+
+
+/* For screens 1000px and smaller */
+@media (max-width: 1500px) {
+  .lether {
+    margin-top: 17%;
+    width: 25%;
+  }
+}
+
+/* For screens 1000px and smaller */
+@media (max-width: 1500px) {
+  .lether {
+    margin-top: 40%;
+  }
+}
+
+/* For screens 1000px and smaller */
+@media (max-width: 1200px) {
+  .lether {
+    margin-top: 20%;
+  }
+}
+
+
+
+/* For screens 400px and smaller */
+@media (max-width: 500px) {
+  .lether {
+    margin-top: 130%;
+    
+          transform: scale(0.8); /* 80% of original size */
+          transform-origin: top center; /* Keeps it aligned */
+
+   }
+   
+.lether {
+    display: block;
+    width: 433px;
+    height: 96px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.lether {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Fills the button area */
+    border-radius: 8px; /* Optional rounded corners */
+}
+
+.lether {
+position: absolute;
+top: 260px;
+left: 1%;
+}
+ 
+}
+
+
+
+/* lether end ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
+
+
+
+/* pay ------------------------------------------------------------------------------------------------------------------------------------------ */
+
+ 
+
+.pay {
+position: absolute;
+top: -10%;
+left: 70%;
+width: 433px;
+height: 96px;
+
+}
+.pay{
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 13%; /* default for big screens */
+  display: block;
+}
+
+.pay img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Fills the button area */
+    border-radius: 8px; /* Optional rounded corners */
+}
+
+/* For screens 1500px and smaller */
+@media (max-width: 3000px) {
+  .pay {
+    margin-top: 25%;
+  }
+}
+
+/* For screens 1000px and smaller */
+@media (max-width: 2500px) {
+  .pay {
+    margin-top: 17%;
+    width: 25%;
+  }
+}
+
+/* For screens 1000px and smaller */
+@media (max-width: 2000px) {
+  .pay {
+    margin-top: 12%;
+    width: 25%;
+  }
+}
+
+
+/* For screens 1000px and smaller */
+@media (max-width: 1500px) {
+  .pay {
+    margin-top: 17%;
+    width: 25%;
+  }
+}
+
+/* For screens 1000px and smaller */
+@media (max-width: 1500px) {
+  .pay {
+    margin-top: 40%;
+  }
+}
+
+/* For screens 1000px and smaller */
+@media (max-width: 1200px) {
+  .pay {
+    margin-top: 20%;
+  }
+}
+
+
+
+/* For screens 400px and smaller */
+@media (max-width: 500px) {
+  .pay {
+    margin-top: 130%;
+    
+          transform: scale(0.8); /* 80% of original size */
+          transform-origin: top center; /* Keeps it aligned */
+
+   }
+   
+.pay {
+    display: block;
+    width: 433px;
+    height: 96px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.pay {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Fills the button area */
+    border-radius: 8px; /* Optional rounded corners */
+}
+
+.pay {
+position: absolute;
+top: 260px;
+left: 1%;
+}
+ 
+}
+
+
+
+/* pay end ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
+
+
+
+/* name ------------------------------------------------------------------------------------------------------------------------------------------ */
+
+.name {
+    display: block;
+    width: 433px;
+    height: 96px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.name img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Fills the button area */
+    border-radius: 8px; /* Optional rounded corners */
+}
+
+.name {
+position: absolute;
+top: 110px;
+left: 5%;
+
+}
+
+/* For screens 3000px and smaller */
+@media (max-width: 3000px) {
+  .poo {
+    margin-top: 25%;
+  }
+}
+
+/* For screens 2000px and smaller */
+@media (max-width: 2500px) {
+  .poo {
+    margin-top: 17%;
+    width: 1%;
+      transform: scale(0.8); /* 80% of original size */
+    transform-origin: top center; /* Keeps it aligned */
+  }
+}
+
+/* For screens 2000px and smaller */
+@media (max-width: 2000px) {
+  .poo {
+    margin-top: 14%;
+    width: 1%;
+      transform: scale(0.8); /* 80% of original size */
+    transform-origin: top center; /* Keeps it aligned */
+  }
+}
+
+
+/* For screens 2000px and smaller */
+@media (max-width: 1500px) {
+  .poo {
+    margin-top: 17%;
+    width: 1%;
+      transform: scale(0.8); /* 80% of original size */
+    transform-origin: top center; /* Keeps it aligned */
+  }
+}
+
+/* For screens 1000px and smaller */
+@media (max-width: 1000px) {
+  .poo {
+    margin-top:10%;
+          transform: scale(0.6); /* 80% of original size */
+
+  }
+}
+
+/* For screens 1000px and smaller */
+@media (max-width: 500px) {
+  .poo {
+    margin-top:100%;
+          transform: scale(0.7); /* 80% of original size */
+
+  }
+}
+
+/* Default (desktop/tablet) */
+.poo {
+  position: absolute;
+  top: 100px; /* move down */
+  left: 30px; /* move right */
+  display: flex;
+  gap: 17%;
+}
+
+/* Mobile override */
+@media (max-width: 768px) {
+  .poo {
+    top: 200px; /* <-- change this value for mobile */
+  }
+}
+
+
+.IMG {
+        position: fixed;
+        top: 60%;
+        left: 28px;
+        bottom: 32px;
+        z-index: 12000;
+        min-width: 160px;
+        padding: 16px 22px;
+        font-size: 16px;
+        line-height: 1;
+       
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+
+      @media (max-width: 768px) {
+  .IMG {
+    display: none;
+  }
+}
+
+
+.video-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.video-container video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.desktop-video {
+  display: block;
+}
+
+.mobile-video {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .desktop-video {
+    display: none;
+  }
+
+  .mobile-video {
+    display: block;
+  }
+}
+
+
+.video-container video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.desktop-video {
+  display: block;
+}
+
+.mobile-video {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .desktop-video {
+    display: none;
+  }
+
+  .mobile-video {
+    display: block;
+  }
+}
+
+/* Desktop override: adjust these values to your preferred top positions for desktop screens */
+@media (min-width: 769px) {
+  :root {
+    --thred-top-desktop: 20px;   /* <-- new top for .thred on desktop */
+    --lether-top-desktop: 60px;  /* <-- new top for .lether on desktop */
+  }
+}
+
+/* Disable page scrolling */
+html, body {
+  overflow: hidden !important;
+  height: 100% !important;
+}
+
+/* Helper class if you want to re-enable scrolling via JS:
+   document.body.classList.add('allow-scroll');
+   document.body.classList.remove('allow-scroll');
+*/
+.allow-scroll {
+  overflow: auto !important;
+  height: auto !important;
+}
+

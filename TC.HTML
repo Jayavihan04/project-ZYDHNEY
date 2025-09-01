@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+     <link rel="stylesheet" href="LP.CSS" />
+     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap" />
+     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" />
+     <link rel="stylesheet" href="./nav.css" />
+      	<link rel="stylesheet" href="./global.css" />
+    <style>html,body{font-family:'Lato',sans-serif!important}</style>
+    <!-- Mobile nav (glass) -->
+  <style>/* mobile nav */#mobileNavToggle{position:fixed;top:14px;right:14px;z-index:2200;width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center}#mobileNavToggle .bar{width:22px;height:2px;background:rgba(255,255,255,0.9)}#mobileNavOverlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:linear-gradient(rgba(6,6,6,0.55),rgba(6,6,6,0.72));z-index:2100}#mobileNavOverlay.open{display:flex}.mobile-nav-panel{width:92%;max-width:420px;padding:18px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.12);backdrop-filter:blur(12px)}.mobile-nav{display:flex;flex-direction:column;gap:10px}.mobile-nav .nav-item{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.02);color:#fff;font-weight:700}@media(min-width:900px){#mobileNavToggle,#mobileNavOverlay{display:none!important}}</style>
+  </head>
+  <body>
+        <div class="container">
+    <h1>Terms & Conditions – Zydhney</h1>
+    <p><em>Last Updated: [Insert Date]</em></p>
+
+    <h2>1. Introduction</h2>
+    <p>Welcome to Zydhney! By accessing or using our website and services, you agree to comply with these Terms & Conditions. Please read them carefully.</p>
+
+    <h2>2. Use of Website</h2>
+    <ul>
+      <li>You agree to provide accurate, current, and complete information when placing orders.</li>
+      <li>You must use the website for lawful purposes only.</li>
+      <li>You may not copy, reproduce, or misuse any content, images, or designs from Zydhney.</li>
+    </ul>
+
+    <h2>3. Orders and Payment</h2>
+    <ul>
+      <li>All orders are subject to acceptance and availability.</li>
+      <li>We accept credit/debit cards, bank transfers, and digital payment methods.</li>
+      <li>Orders are processed only after payment confirmation.</li>
+    </ul>
+
+    <h2>4. Shipping and Delivery</h2>
+    <ul>
+      <li>We ship orders within <strong>[X] business days</strong> after payment confirmation.</li>
+      <li>Delivery times may vary depending on your location.</li>
+      <li>Zydhney is not responsible for delays caused by courier services or customs.</li>
+    </ul>
+
+    <h2>5. Refunds and Returns</h2>
+    <ul>
+      <li>Returns are accepted within <strong>7 days</strong> of delivery if the product is unused and in original packaging.</li>
+      <li>Refunds will be issued after inspecting the returned product.</li>
+      <li>Shipping fees are non-refundable.</li>
+      <li>Contact <a href="mailto:support@zydhney.com">support@zydhney.com</a> to initiate a return.</li>
+    </ul>
+
+    <h2>6. Intellectual Property</h2>
+    <p>All content, logos, images, and designs on Zydhney are our property and protected under copyright laws. Unauthorized use is strictly prohibited.</p>
+
+    <h2>7. Limitation of Liability</h2>
+    <p>Zydhney is not liable for any indirect, incidental, or consequential damages arising from the use of our website or products. Product colors and textures may vary slightly from images.</p>
+
+    <h2>8. Governing Law</h2>
+    <p>These Terms & Conditions are governed by the laws of [Your Country]. Any disputes will be resolved in the courts of [Your City/Country].</p>
+
+    <h2>9. Contact Us</h2>
+    <p>If you have any questions about these Terms & Conditions, contact us:</p>
+    <ul>
+      <li>Email: <a href="mailto:support@zydhney.com">support@zydhney.com</a></li>
+      <li>Phone: [Insert Contact Number]</li>
+      <li>Address: [Insert Business Address]</li>
+    </ul>
+  </div>
+  
+       <!-- nav --------------------------------------------------------------------------------------) -->
+    <!-- Navigation Menu Start -->
+    <div class="nav">
+      <div class="badgem">
+        <div class="latest-integration-just">Zydhney</div>
+      </div>
+      <div class="nav-elements">
+        <div class="features-parent">
+          <div class="latest-integration-just">Features</div>
+          <img class="caret-down-1-icon" alt="" src="caret-down 1.svg">
+        </div>
+        <div class="latest-integration-just">Products</div>
+        <div class="features-parent">
+          <div class="features-parent dropdown">
+            <div class="latest-integration-just">New Collection</div>
+            <img class="caret-down-1-icon" alt="" src="caret-down 2.svg">
+            <div class="dropdown-menu input">
+              <button class="dropdown-item value">Summer 2025</button>
+              <button class="dropdown-item value">Winter 2025</button>
+              <button class="dropdown-item value">Limited Editions</button>
+            </div>
+          </div>
+        </div>
+        <div class="latest-integration-just">Blog</div>
+        <a href="aboutus.html" class="latest-integration-just">About Us</a>
+      </div>
+    </div>
+  <!-- Navigation Menu End -->
+  <button id="mobileNavToggle" aria-label="Open menu"><span class="bar" aria-hidden="true"></span></button>
+<div id="mobileNavOverlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="mobile-nav-panel">
+      <nav class="mobile-nav">
+        <a class="nav-item" href="index.html">Zydhney</a>
+        <a class="nav-item" href="PORDUCTL.html">Products</a>
+        <div class="dropdown"><button class="nav-item" type="button" aria-expanded="false">Wallets ▾</button>
+          <div class="dropdown-menu"><a class="nav-item" href="product.html">Taprobane</a><a class="nav-item" href="product.html">Bi-fold</a><a class="nav-item" href="product.html">The Bat</a></div>
+        </div>
+        <a class="nav-item" href="lp.html">Privacy Policy</a>
+        <a class="nav-item" href="tc.html">Terms &amp; Conditions</a>
+        <a class="nav-item" href="aboutus.html">About Us</a>
+        <button id="mobileNavClose" class="close-btn">Close</button>
+      </nav>
+    </div>
+  </div>
+  <script>(function(){var t=document.getElementById('mobileNavToggle'),o=document.getElementById('mobileNavOverlay'),c=document.getElementById('mobileNavClose');if(!t||!o)return;function open(){o.classList.add('open');o.setAttribute('aria-hidden','false');t.setAttribute('aria-expanded','true');document.body.style.overflow='hidden'}function close(){o.classList.remove('open');o.setAttribute('aria-hidden','true');t.setAttribute('aria-expanded','false');document.body.style.overflow='';o.querySelectorAll('.dropdown.open').forEach(function(d){d.classList.remove('open');var b=d.querySelector('button');if(b)b.setAttribute('aria-expanded','false')})}t.addEventListener('click',function(){o.classList.contains('open')?close():open()});c&&c.addEventListener('click',close);o.addEventListener('click',function(e){if(e.target===o)close()});o.addEventListener('click',function(e){var btn=e.target.closest('.dropdown>button');if(!btn)return;var p=btn.parentElement;var isOpen=p.classList.toggle('open');var m=p.querySelector('.dropdown-menu');if(m)m.setAttribute('aria-hidden',!isOpen);btn.setAttribute('aria-expanded',isOpen)})})();</script>
+ </body>
+</html>

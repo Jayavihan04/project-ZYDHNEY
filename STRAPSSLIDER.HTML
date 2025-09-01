@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+     <link rel="stylesheet" href="productl.css" />
+     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap" />
+     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" />
+     <link rel="stylesheet" href="./nav.css" />
+      	<link rel="stylesheet" href="./global.css" />
+    <style>html,body{font-family:'Lato',sans-serif!important}</style>
+      <style>/* compact mobile nav CSS (same as index) */#mobileNavToggle{position:fixed;top:14px;right:14px;z-index:2200;width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.10);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px) saturate(120%)}#mobileNavToggle .bar{width:22px;height:2px;background:rgba(255,255,255,0.9);border-radius:2px}#mobileNavOverlay{position:fixed;inset:0;background:linear-gradient(rgba(6,6,6,0.55),rgba(6,6,6,0.72));z-index:2100;display:none;align-items:center;justify-content:center;padding:24px}#mobileNavOverlay.open{display:flex}.mobile-nav-panel{width:92%;max-width:420px;border-radius:16px;padding:18px;background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.12);backdrop-filter:blur(12px)}.mobile-nav{color:#fff;display:flex;flex-direction:column;gap:10px}.mobile-nav .nav-item{color:#fff;text-decoration:none;font-weight:700;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04)}.mobile-nav .dropdown-menu{display:none}.mobile-nav .dropdown.open .dropdown-menu{display:flex}@media(min-width:900px){#mobileNavToggle,#mobileNavOverlay{display:none!important}}</style>
+  <title>THAPROBANE Wallets</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+/* FADE IN CONTENT (all devices) */
+.container {
+  opacity: 0;
+  animation: fadeIn 1s ease-in forwards;
+  animation-delay: s; /* delay 4s */
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px); /* optional: slide up */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(80px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+    /* Background Video */
+    .background-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+       z-index: 0;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 22%;
+       align-items: center;
+      text-align: center;
+      padding: 20px;
+      max-width: 1200px;
+      z-index: 1;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+    }
+
+    .description {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      max-width: 400px;
+      margin-bottom: 20px;
+    }
+
+    /* SLIDER BASE */
+    .slider {
+      position: relative;
+       width: 250px;
+      height: 300px;
+      overflow: hidden;
+    }
+
+    .slider img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 250px;
+      height: 300px;
+      object-fit: contain;
+      transition: transform 0.5s ease, opacity 0.5s ease, filter 0.5s ease;
+      opacity: 0;
+      filter: blur(5px) brightness(0.6);
+      z-index: 1;
+    }
+
+    .slider img.active {
+      opacity: 1;
+      filter: blur(0) brightness(1);
+      z-index: 3;
+    }
+
+    .slider img.second {
+      opacity: 0.8;
+      transform: translateY(40px);
+      z-index: 2;
+    }
+
+    .slider img.third {
+      opacity: 0.6;
+      transform: translateY(80px);
+      z-index: 1;
+    }
+
+    /* CONTROLS */
+    .controls {
+      margin-top: 55px;
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      z-index: 10;
+      position: relative;
+    }
+
+    .btn {
+      background: #333;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+    }
+
+    @keyframes slideInFromRight {
+      from { transform: translateX(180px); opacity: 0; }
+      60%  { transform: translateX(20px);  opacity: 1; }
+      to   { transform: translateX(0);      opacity: 1; }
+    }
+
+    @keyframes slideInFromRightDim {
+      from { transform: translateX(240px); opacity: 0; }
+      60%  { transform: translateX(40px);  opacity: 0.85; }
+      to   { transform: translateX(0);      opacity: 0.85; }
+    }
+
+    /* Desktop Layout */
+    @media (min-width: 768px) {
+      .container {
+        display: grid;
+        grid-template-columns: 1fr 1fr; 
+        align-items: center;
+        justify-content: center;
+        max-width: 1400px;
+        width: 100%;
+        gap: 60px;
+              margin-right: 4%;
+
+      }
+
+      .text-section {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        height: 100%;
+        text-align: left;
+        padding-left: -20vw;
+      }
+
+      h1 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+      }
+
+      .description {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        margin-bottom: 30px;
+      }
+
+      .price-section {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .price {
+        font-size: 2.2rem;
+        font-weight: bold;
+      }
+
+      /* redefine animations to include per-image scale via CSS var --s */
+      @keyframes slideInFromRight {
+        from { transform: translateX(180px) scale(var(--s,1)); opacity: 0; }
+        60%  { transform: translateX(20px)  scale(var(--s,1)); opacity: 1; }
+        to   { transform: translateX(0)      scale(var(--s,1)); opacity: 1; }
+      }
+      @keyframes slideInFromRightDim {
+        from { transform: translateX(240px) scale(var(--s,1)); opacity: 0; }
+        60%  { transform: translateX(40px)  scale(var(--s,1)); opacity: 0.85; }
+        to   { transform: translateX(0)      scale(var(--s,1)); opacity: 0.85; }
+      }
+
+      .slider {
+        width: 600px; /* ensure room for shifted images */
+        height: 550px;
+        overflow: visible; /* allow images to show outside bounds */
+      }
+
+      .slider img {
+        width: 450px;
+        height: 550px;
+        /* smooth transitions for transform (scale) and opacity when classes change */
+        transition: transform 420ms cubic-bezier(.22,.9,.28,1), opacity 320ms ease;
+        transform-origin: center center;
+        backface-visibility: hidden;
+        will-change: transform, opacity;
+        animation-fill-mode: both;
+        /* default scale variable (overridden per state) */
+        --s: 1;
+      }
+
+      /* ACTIVE: full size */
+      .slider img.active {
+        --s: 1;
+        left: 40px;
+        animation: slideInFromRight 700ms cubic-bezier(.22,.9,.28,1) 0ms both;
+      }
+
+      /* SECOND: smaller than active, transition to full when becomes active */
+      .slider img.second {
+        --s: 0.86;               /* smaller */
+        left: 280px;
+        animation: slideInFromRight 820ms cubic-bezier(.22,.9,.28,1) 60ms both;
+        opacity: 0.85;
+      }
+
+      /* THIRD: even smaller */
+      .slider img.third {
+        --s: 0.74;               /* smaller still */
+        left: 520px;
+        animation: slideInFromRightDim 940ms cubic-bezier(.22,.9,.28,1) 120ms both;
+        opacity: 0.7;
+      }
+      
+      /* Move slider to right column */
+      .container > div:nth-child(2) {
+        grid-column: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin-top: 110px; /* added margin-top for desktop view */
+              margin-right: 240%;
+
+      }
+    }
+
+    /* Hide desktop nav on mobile */
+  @media (max-width: 899px) {
+    .nav {
+      display: none !important;
+    }
+  }
+
+  </style>
+</head>
+<body>
+  <!-- Background video -->
+  <video class="background-video" autoplay muted loop playsinline>
+    <source src="awe.mp4" type="video/mp4">
+  </video>
+
+       <!-- nav --------------------------------------------------------------------------------------) -->
+ <!-- Navigation Menu Start -->
+<div class="nav">
+  <div class="badgem">
+    <a href="index.html" class="latest-integration-just">Zydhney</a>
+  </div>
+  <div class="nav-elements">
+    <div class="features-parent">
+      <a href="Utopia.html" class="latest-integration-just">Utopia</a>
+      <img class="caret-down-1-icon" alt="" src="caret-down 1.svg">
+    </div>
+    <a href="PORDUCTL.html" class="latest-integration-just">Products</a>
+    <div class="features-parent">
+      <div class="features-parent dropdown">
+        <div class="latest-integration-just">Wallets</div>
+        <img class="caret-down-1-icon" alt="" src="caret-down 2.svg">
+        <div class="dropdown-menu input">
+          <button class="dropdown-item value">Taprobane</button>
+          <button class="dropdown-item value">Bi-fold</button>
+          <button class="dropdown-item value">The Bat</button>
+        </div>
+      </div>
+    </div>
+    <div class="latest-integration-just">Blog</div>
+    <a href="aboutus.html" class="latest-integration-just">About Us</a>
+  </div>
+</div>
+<!-- Navigation Menu End -->
+
+  <div class="overlay"></div>
+
+  <div class="container">
+    <!-- Text Section -->
+    <div class="text-section">
+      <h1 id="product-title">THAPROBANE</h1>
+      <p class="description" id="product-description">
+        Crafted from premium full-grain leather, our wallets blend minimalist design with maximum utility.
+      </p>
+      <div class="price-section">
+        <span class="price" id="product-price">$98.99</span>
+        <a id="product-link" href="my.html"><button class="btn">🛒</button></a>
+      </div>
+    </div>
+
+    <!-- Image Slider -->
+    <div>
+      <div class="slider">
+        <img src="w1.png" data-hover="p1_hover.png" alt="Wallet 1" class="active">
+        <img src="w2.png" data-hover="ww5_hover.png" alt="Wallet 2" class="second">
+        <img src="w3.png" data-hover="ww3_hover.png" alt="Wallet 3" class="third">
+      </div>
+
+      <!-- Controls -->
+      <div class="controls">
+        <button class="btn" onclick="prevSlide()">‹</button>
+        <button class="btn" onclick="nextSlide()">›</button>
+      </div>
+    </div>
+  </div>
+  
+
+ <script>
+  const slides = document.querySelectorAll('.slider img');
+  let order = [0, 1, 2]; // order of images
+
+  // Product data for each image
+  const productData = [
+    {
+      title: "THAPROBANE",
+      description: "Crafted from premium full-grain leather, this classic wallet blends minimalist design with durability.",
+      price: "$98.99",
+      link: "#classic"
+    },
+    {
+      title: "THE BAT ",
+      description: "Bold and refined, the Red Edition wallet makes a statement while keeping essentials secure.",
+      price: "$109.99",
+      link: "#red"
+    },
+    {
+      title: "BI-FOLD",
+      description: "Elegant blue leather with timeless craftsmanship for everyday sophistication.",
+      price: "$89.99",
+      link: "#blue"
+    }
+  ];
+
+  // Hover image mapping
+  const hoverImages = [
+    "hover1.png", // hover for image 1
+    "hover2.png", // hover for image 2
+    "hover3.png"  // hover for image 3
+  ];
+
+  // Store original images
+  const originalImages = Array.from(slides).map(img => img.src);
+
+  // Add hover + mobile tap effect
+  slides.forEach((img, index) => {
+    let isToggled = false;
+
+    // Desktop hover
+    img.addEventListener("mouseenter", () => {
+      img.dataset.original = img.src;
+      img.src = hoverImages[index];
+    });
+
+    img.addEventListener("mouseleave", () => {
+      img.src = originalImages[index];
+    });
+
+    // Mobile tap (toggle effect)
+    img.addEventListener("click", () => {
+      if (!isToggled) {
+        img.src = hoverImages[index];
+        isToggled = true;
+      } else {
+        img.src = originalImages[index];
+        isToggled = false;
+      }
+    });
+  });
+
+  function updateSlides() {
+    slides.forEach(slide => slide.className = "");
+
+    slides[order[0]].classList.add("active");  
+    slides[order[1]].classList.add("second");  
+    slides[order[2]].classList.add("third");   
+
+    // Update text content
+    const currentData = productData[order[0]];
+    document.getElementById("product-title").textContent = currentData.title;
+    document.getElementById("product-description").textContent = currentData.description;
+    document.getElementById("product-price").textContent = currentData.price;
+    // Always link to my.html
+    document.getElementById("product-link").href = "my.html";
+  }
+
+  function nextSlide() {
+    order.push(order.shift()); // rotate left
+    updateSlides();
+  }
+
+  function prevSlide() {
+    order.unshift(order.pop()); // rotate right
+    updateSlides();
+  }
+
+  updateSlides();
+  
+</script>
+
+  </script>
+  <!-- Mobile toggle + overlay -->
+  <button id="mobileNavToggle" aria-label="Open menu"><span class="bar" aria-hidden="true"></span></button>
+  <div id="mobileNavOverlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="mobile-nav-panel">
+      <nav class="mobile-nav">
+        <a class="nav-item" href="index.html">Zydhney</a>
+        <a class="nav-item" href="Utopia.html">Utopia</a>
+        <a class="nav-item" href="PORDUCTL.html">Products</a>
+        <div class="dropdown"><button class="nav-item" type="button" aria-expanded="false">Wallets ▾</button>
+          <div class="dropdown-menu"><a class="nav-item" href="product.html">Taprobane</a><a class="nav-item" href="product.html">Bi-fold</a><a class="nav-item" href="product.html">The Bat</a></div>
+        </div>
+        <a class="nav-item" href="lp.html">Privacy Policy</a>
+        <a class="nav-item" href="tc.html">Terms &amp; Conditions</a>
+        <a class="nav-item" href="aboutus.html">About Us</a>
+        <button id="mobileNavClose" class="close-btn">Close</button>
+      </nav>
+    </div>
+  </div>
+  <script>(function(){var t=document.getElementById('mobileNavToggle'),o=document.getElementById('mobileNavOverlay'),c=document.getElementById('mobileNavClose');if(!t||!o)return;function open(){o.classList.add('open');o.setAttribute('aria-hidden','false');t.setAttribute('aria-expanded','true');document.body.style.overflow='hidden'}function close(){o.classList.remove('open');o.setAttribute('aria-hidden','true');t.setAttribute('aria-expanded','false');document.body.style.overflow='';o.querySelectorAll('.dropdown.open').forEach(function(d){d.classList.remove('open');var b=d.querySelector('button');if(b)b.setAttribute('aria-expanded','false')})}t.addEventListener('click',function(){o.classList.contains('open')?close():open()});c&&c.addEventListener('click',close);o.addEventListener('click',function(e){if(e.target===o)close()});o.addEventListener('click',function(e){var btn=e.target.closest('.dropdown>button');if(!btn)return;var p=btn.parentElement;var isOpen=p.classList.toggle('open');var m=p.querySelector('.dropdown-menu');if(m)m.setAttribute('aria-hidden',!isOpen);btn.setAttribute('aria-expanded',isOpen)})})();</script>
+  <script>
+(function(){
+  const slider = document.querySelector('.banner .slider');
+  if (!slider) return;
+
+  // initial state matches prior CSS base:
+  let angle = 0;            // current rotation angle (deg)
+  let velocity = 0;         // inertial velocity (deg/frame)
+  const sensitivity = 0.12; // wheel -> velocity multiplier (tweak to taste)
+  const friction = 0.92;    // 0..1, lower = faster slowdown
+  let raf = null;
+
+  // apply transform (called from RAF)
+  function render() {
+    angle += velocity;
+    // clamp angle to avoid huge numbers
+    if (angle > 36000 || angle < -36000) angle = angle % 360;
+    slider.style.transform = `perspective(1000px) rotateX(-16deg) rotateY(${angle}deg)`;
+    velocity *= friction;
+    // stop when velocity is very small
+    if (Math.abs(velocity) > 0.02) {
+      raf = requestAnimationFrame(render);
+    } else {
+      velocity = 0;
+      raf = null;
+    }
+  }
+
+  // wheel handler on slider element only
+  slider.addEventListener('wheel', function(e){
+    // keep the page from scrolling while interacting with the carousel
+    e.preventDefault();
+    // invert direction if you prefer opposite spin
+    velocity += -e.deltaY * sensitivity;
+    if (!raf) raf = requestAnimationFrame(render);
+  }, { passive: false });
+
+  // optional: pause inertia on pointer down
+  slider.addEventListener('pointerdown', () => {
+    velocity = 0;
+    if (raf) { cancelAnimationFrame(raf); raf = null; }
+  });
+})();
+</script>
+  </div>
+  </div>
+
+</body>
+</html>

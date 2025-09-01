@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+  	<meta charset="utf-8">
+  	<meta name="viewport" content="initial-scale=1, width=device-width">
+  	
+  	
+  	<link rel="stylesheet" href="./global.css" />
+  	<link rel="stylesheet"  href="./nextpage.css" />
+  	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;1,100&display=swap" />
+  	<link rel="stylesheet" href="./nav.css" />
+  	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" />
+  	<style>html,body{font-family:'Lato',sans-serif!important}</style>
+  	
+  	<!-- Mobile nav (glass) -->
+	<style>
+	/* compact glass mobile nav */
+	#mobileNavToggle{position:fixed;top:14px;right:14px;z-index:2200;width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.10);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px) saturate(120%);-webkit-backdrop-filter:blur(8px) saturate(120%);cursor:pointer}
+	#mobileNavToggle .bar{width:22px;height:2px;background:rgba(255,255,255,0.9);border-radius:2px}
+	#mobileNavOverlay{position:fixed;inset:0;background:linear-gradient(rgba(6,6,6,0.55),rgba(6,6,6,0.72));z-index:2100;display:none;align-items:center;justify-content:center;padding:24px}
+	#mobileNavOverlay.open{display:flex}
+	.mobile-nav-panel{width:92%;max-width:420px;border-radius:16px;padding:18px;background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.12);backdrop-filter:blur(12px);display:flex;flex-direction:column;gap:10px}
+	.mobile-nav{color:#fff;display:flex;flex-direction:column;gap:10px}
+	.mobile-nav .nav-item{color:#fff;text-decoration:none;font-weight:700;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04);display:flex;justify-content:space-between;align-items:center}
+	.mobile-nav .dropdown-menu{display:none;flex-direction:column;gap:8px;margin-top:8px;padding:10px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04)}
+	.mobile-nav .dropdown.open .dropdown-menu{display:flex}
+	.mobile-nav .close-btn{margin-top:6px;align-self:center;padding:8px 14px;border-radius:12px;background:rgba(255,255,255,0.04);color:#fff;font-weight:700;border:1px solid rgba(255,255,255,0.06)}
+	@media(min-width:900px){#mobileNavToggle,#mobileNavOverlay{display:none!important}}
+	</style>
+	
+	<!-- Additional CSS to hide desktop nav on mobile and show mobile toggle -->
+	<style>
+	/* Hide desktop navigation on small screens and ensure mobile toggle shows */
+	/* Keep mobile toggle hidden by default if you already have a desktop-first rule */
+	#mobileNavToggle { display: none !important; }
+
+	/* On narrow viewports hide the desktop nav and enable the mobile toggle/overlay */
+	@media (max-width: 899px) {
+	  .nav { display: none !important; }               /* remove PC nav on mobile */
+	  #mobileNavToggle { display: flex !important; }   /* show mobile hamburger */
+	  /* mobile overlay remains controlled by .open class from JS */
+	  #mobileNavOverlay { display: none; }
+	  #mobileNavOverlay.open { display: flex !important; }
+	}
+	</style>
+</head>
+<body>
+  	
+ <div class="video-container">
+  <!-- Desktop Background Video -->
+  <video class="desktop-video" autoplay muted loop playsinline>
+    <source src="66.mp4" type="video/mp4" />
+  </video>
+
+  <!-- Mobile Background Video -->
+  <video class="mobile-video" autoplay muted loop playsinline>
+    <source src="29.mp4" type="video/mp4" />
+  </video>
+</div>
+
+  	<div class="slide-169-1">
+     <!-- Navigation Menu Start -->
+<div class="nav">
+  <div class="badgem">
+    <a href="index.html" class="latest-integration-just">Zydhney</a>
+  </div>
+  <div class="nav-elements">
+    <div class="features-parent">
+      <a href="Utopia.html" class="latest-integration-just">Utopia</a>
+      <img class="caret-down-1-icon" alt="" src="caret-down 1.svg">
+    </div>
+    <a href="PORDUCTL.html" class="latest-integration-just">Products</a>
+    <div class="features-parent">
+      <div class="features-parent dropdown">
+        <div class="latest-integration-just">Wallets</div>
+        <img class="caret-down-1-icon" alt="" src="caret-down 2.svg">
+        <div class="dropdown-menu input">
+          <button class="dropdown-item value">Taprobane</button>
+          <button class="dropdown-item value">Bi-fold</button>
+          <button class="dropdown-item value">The Bat</button>
+        </div>
+      </div>
+    </div>
+    <div class="latest-integration-just">Blog</div>
+    <a href="aboutus.html" class="latest-integration-just">About Us</a>
+  </div>
+</div>
+<!-- Navigation Menu End -->
+			<div class="middle" > 
+    		<div class="rectangle-parent">
+      			<div class="frame-child">
+      			</div>
+      			<i class="made-by-hand-container">
+        				<p class="made-by-hand">MADE BY HAND</p>
+        				<p class="made-by-hand">IN UTPOIA</p>
+      			</i>
+    		</div>
+			</div>
+
+
+    	<div class="wallet-parent">
+
+            <a href="product.html">
+    <button class="wallet-btn">WALLET</button>
+	</a>
+
+    <button class="attire-btn">ATTIRE</button>
+    <button class="wallet-btn">TRAVEL</button>
+
+ 		            <a href="STRAPSSLIDER.HTML">
+     <button class="wallet-btn">STRAPS</button>
+	</a>
+</div>
+
+
+  	</div>
+  	
+  	<!-- Mobile toggle + overlay -->
+	<button id="mobileNavToggle" aria-label="Open menu" aria-expanded="false"><span class="bar" aria-hidden="true"></span></button>
+	<div id="mobileNavOverlay" role="dialog" aria-modal="true" aria-hidden="true">
+	  <div class="mobile-nav-panel">
+		<nav class="mobile-nav" role="navigation">
+		  <a class="nav-item" href="index.html">Zydhney</a>
+		  <a class="nav-item" href="Utopia.html">Utopia</a>
+		  <a class="nav-item" href="PORDUCTL.html">Products</a>
+		  <div class="dropdown"><button class="nav-item" type="button" aria-expanded="false">Wallets ▾</button>
+			<div class="dropdown-menu"><a class="nav-item" href="product.html">Taprobane</a><a class="nav-item" href="product.html">Bi-fold</a><a class="nav-item" href="product.html">The Bat</a></div>
+		  </div>
+		  <a class="nav-item" href="lp.html">Privacy Policy</a>
+		  <a class="nav-item" href="tc.html">Terms &amp; Conditions</a>
+		  <a class="nav-item" href="aboutus.html">About Us</a>
+		  <button id="mobileNavClose" class="close-btn">Close</button>
+		</nav>
+	  </div>
+	</div>
+  	
+  	<!-- mobile nav script -->
+	<script>(function(){var t=document.getElementById('mobileNavToggle'),o=document.getElementById('mobileNavOverlay'),c=document.getElementById('mobileNavClose');if(!t||!o)return;function open(){o.classList.add('open');o.setAttribute('aria-hidden','false');t.setAttribute('aria-expanded','true');document.body.style.overflow='hidden'}function close(){o.classList.remove('open');o.setAttribute('aria-hidden','true');t.setAttribute('aria-expanded','false');document.body.style.overflow='';o.querySelectorAll('.dropdown.open').forEach(function(d){d.classList.remove('open');var b=d.querySelector('button');if(b)b.setAttribute('aria-expanded','false')})}t.addEventListener('click',function(){o.classList.contains('open')?close():open()});c&&c.addEventListener('click',close);o.addEventListener('click',function(e){if(e.target===o)close()});o.addEventListener('click',function(e){var btn=e.target.closest('.dropdown>button');if(!btn)return;var p=btn.parentElement;var isOpen=p.classList.toggle('open');var m=p.querySelector('.dropdown-menu');if(m)m.setAttribute('aria-hidden',!isOpen);btn.setAttribute('aria-expanded',isOpen)})})();</script>
+</body>
+</html>

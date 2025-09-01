@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    /* enforce Lato globally */
+    @import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap');
+    html,body{font-family:'Lato',sans-serif!important}
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #111; /* background color */
+      overflow: hidden;
+    }
+
+    .content {
+      width: 1200px;   /* your design width */
+      height: 800px;   /* your design height */
+      background: #000000;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 40px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      transform-origin: top left; /* scale from top-left */
+    }
+
+    /* Mobile nav (glass) */
+    #mobileNavToggle{
+      position:fixed;
+      top:14px;
+      right:14px;
+      z-index:2200;
+      width:48px;
+      height:48px;
+      border-radius:12px;
+      background:rgba(255,255,255,0.06);
+      display:flex;
+      align-items:center;
+      justify-content:center
+    }
+    #mobileNavToggle .bar{
+      width:22px;
+      height:2px;
+      background:rgba(255,255,255,0.9)
+    }
+    #mobileNavOverlay{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(rgba(6,6,6,0.55),rgba(6,6,6,0.72));
+      z-index:2100
+    }
+    #mobileNavOverlay.open{
+      display:flex
+    }
+    .mobile-nav-panel{
+      width:92%;
+      max-width:420px;
+      padding:18px;
+      border-radius:16px;
+      background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.12);
+      backdrop-filter:blur(12px)
+    }
+    .mobile-nav{
+      display:flex;
+      flex-direction:column;
+      gap:10px
+    }
+    .mobile-nav .nav-item{
+      padding:12px 14px;
+      border-radius:12px;
+      background:rgba(255,255,255,0.02);
+      color:#fff;
+      font-weight:700
+    }
+    @media(min-width:900px){
+      #mobileNavToggle,#mobileNavOverlay{
+        display:none!important
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="content" id="content">
+    My Website Content
+  </div>
+  <button id="mobileNavToggle" aria-label="Open menu"><span class="bar" aria-hidden="true"></span></button>
+  <div id="mobileNavOverlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="mobile-nav-panel">
+      <nav class="mobile-nav">
+        <a class="nav-item" href="index.html">Zydhney</a>
+        <a class="nav-item" href="PORDUCTL.html">Products</a>
+        <div class="dropdown"><button class="nav-item" type="button" aria-expanded="false">Wallets ▾</button>
+          <div class="dropdown-menu"><a class="nav-item" href="product.html">Taprobane</a><a class="nav-item" href="product.html">Bi-fold</a><a class="nav-item" href="product.html">The Bat</a></div>
+        </div>
+        <a class="nav-item" href="lp.html">Privacy Policy</a>
+        <a class="nav-item" href="tc.html">Terms &amp; Conditions</a>
+        <a class="nav-item" href="aboutus.html">About Us</a>
+        <button id="mobileNavClose" class="close-btn">Close</button>
+      </nav>
+    </div>
+  </div>
+  <script>
+    (function(){
+      var t=document.getElementById('mobileNavToggle'),
+          o=document.getElementById('mobileNavOverlay'),
+          c=document.getElementById('mobileNavClose');
+      if(!t||!o)return;
+      function open(){
+        o.classList.add('open');
+        o.setAttribute('aria-hidden','false');
+        t.setAttribute('aria-expanded','true');
+        document.body.style.overflow='hidden'
+      }
+      function close(){
+        o.classList.remove('open');
+        o.setAttribute('aria-hidden','true');
+        t.setAttribute('aria-expanded','false');
+        document.body.style.overflow='';
+        o.querySelectorAll('.dropdown.open').forEach(function(d){
+          d.classList.remove('open');
+          var b=d.querySelector('button');
+          if(b)b.setAttribute('aria-expanded','false')
+        })
+      }
+      t.addEventListener('click',function(){
+        o.classList.contains('open')?close():open()
+      });
+      c&&c.addEventListener('click',close);
+      o.addEventListener('click',function(e){
+        if(e.target===o)close()
+      });
+      o.addEventListener('click',function(e){
+        var btn=e.target.closest('.dropdown>button');
+        if(!btn)return;
+        var p=btn.parentElement;
+        var isOpen=p.classList.toggle('open');
+        var m=p.querySelector('.dropdown-menu');
+        if(m)m.setAttribute('aria-hidden',!isOpen);
+        btn.setAttribute('aria-expanded',isOpen)
+      })
+    })();
+  </script>
+</body>
+</html>

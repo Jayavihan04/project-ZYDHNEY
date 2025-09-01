@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+     <link rel="stylesheet" href="testr.css" />
+     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap" />
+    	<link rel="stylesheet" href="./nav.css" />
+      	<link rel="stylesheet" href="./global.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" />
+    <style>html,body{font-family:'Lato',sans-serif!important}</style>
+
+  <!-- Added: background video styles and delayed-content styles -->
+  <style>
+    /* Fullscreen background video */
+    #bg-video {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 100%;
+      min-width: 100%;
+      min-height: 100%;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    /* Optional overlay to improve text contrast */
+    .video-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.35); /* tweak opacity as needed */
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Ensure page content sits above the video and overlay */
+    .container {
+      position: relative;
+      z-index: 1;
+
+      /* Initially hidden; will become visible after 3s via JS */
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      pointer-events: none;
+
+      /* center all text inside the main content */
+      text-align: center;
+
+      /* Added padding to avoid content being hidden under fixed nav */
+      padding-top: 72px; /* reserve space for fixed nav */
+    }
+
+    /* Visible state applied after 3s */
+    .container.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* New: center the logo and make it responsive */
+    .logo {
+      text-align: center;
+      width: 100%;
+      margin-bottom: 16px; /* small spacing between logo and content */
+    }
+    .logo img {
+      display: block;
+      margin: 0 auto;
+      max-width: 220px; /* adjust as needed */
+      width: 35%;
+      height: auto;
+    }
+
+    /* Center text for page sections (headings, paragraphs) */
+    .content,
+    .content h1, .content h2, .content h3,
+    .content p, .left, .center, .right {
+      text-align: center;
+    }
+
+    /* Ensure nav sits above the video and is fixed at top */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: transparent; /* change to color if you want a bar */
+      padding: 12px 0;
+    }
+
+    /* center nav items and keep layout inline */
+    .nav .nav-elements {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+    }
+
+    /* Center images inside image boxes */
+    .image-box img {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Policy buttons */
+    .policy-buttons {
+      margin-top: 20px;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .policy-btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.10);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.14);
+      transition: transform 120ms ease, background 120ms ease;
+    }
+    .policy-btn:hover {
+      transform: translateY(-3px);
+      background: rgba(255,255,255,0.16);
+    }
+
+    /* Mobile navigation styles (glassmorphism) - same as index.html */
+    #mobileNavToggle{
+      position:fixed;
+      top:14px;
+      right:14px;
+      z-index:2200;
+      width:48px;
+      height:48px;
+      border-radius:12px;
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.10);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      backdrop-filter:blur(8px) saturate(120%);
+      -webkit-backdrop-filter:blur(8px) saturate(120%);
+      cursor:pointer;
+      box-shadow:0 6px 18px rgba(8,10,15,0.45)
+    }
+    #mobileNavToggle .bar{
+      width:22px;
+      height:2px;
+      background:rgba(255,255,255,0.9);
+      display:block;
+      border-radius:2px
+    }
+    #mobileNavOverlay{
+      position:fixed;
+      inset:0;
+      background:linear-gradient(rgba(6,6,6,0.55),rgba(6,6,6,0.72));
+      z-index:2100;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:24px
+    }
+    #mobileNavOverlay.open{
+      display:flex
+    }
+    .mobile-nav-panel{
+      width:92%;
+      max-width:420px;
+      border-radius:16px;
+      padding:18px;
+      background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.12);
+      box-shadow:0 10px 30px rgba(8,10,15,0.55);
+      backdrop-filter:blur(12px) saturate(140%);
+      -webkit-backdrop-filter:blur(12px) saturate(140%);
+      display:flex;
+      flex-direction:column;
+      gap:10px
+    }
+    .mobile-nav{
+      color:#fff;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      align-items:stretch;
+      text-align:left
+    }
+    .mobile-nav .nav-item{
+      color:#fff;
+      text-decoration:none;
+      font-weight:700;
+      padding:12px 14px;
+      border-radius:12px;
+      background:rgba(255,255,255,0.02);
+      border:1px solid rgba(255,255,255,0.04);
+      display:flex;
+      justify-content:space-between;
+      align-items:center
+    }
+    .mobile-nav .dropdown-menu{
+      display:none;
+      flex-direction:column;
+      gap:8px;
+      margin-top:8px;
+      padding:10px;
+      border-radius:10px;
+      background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.04)
+    }
+    .mobile-nav .dropdown.open .dropdown-menu{
+      display:flex
+    }
+    .mobile-nav .close-btn{
+      margin-top:6px;
+      align-self:center;
+      padding:8px 14px;
+      border-radius:12px;
+      background:rgba(255,255,255,0.04);
+      color:#fff;
+      font-weight:700;
+      border:1px solid rgba(255,255,255,0.06)
+    }
+    @media(min-width:900px){
+      #mobileNavToggle,#mobileNavOverlay{
+        display:none!important
+      }
+    }
+  </style>
+	<!-- Hide desktop nav on small screens and show mobile toggle -->
+	<style>
+	  /* default: keep mobile toggle hidden on desktop */
+	  #mobileNavToggle { display: none !important; }
+	  #mobileNavOverlay { display: none !important; }
+
+	  /* On narrow viewports show mobile toggle and remove desktop nav */
+	  @media (max-width: 899px) {
+	    .nav { display: none !important; }              /* hide PC navigation on mobile */
+	    #mobileNavToggle { display: flex !important; }  /* show mobile hamburger */
+	    /* overlay stays hidden until .open is added by JS; allow it to be shown when opened */
+	    #mobileNavOverlay.open { display: flex !important; }
+	  }
+	</style>
+  </head>
+
+  <body>
+
+    <!-- MOVED: Navigation Menu (placed above the video so it's visible) -->
+    <div class="nav" role="navigation" aria-label="Main navigation">
+      <div class="badgem">
+        <a href="index.html" class="latest-integration-just">Zydhney</a>
+      </div>
+      <div class="nav-elements">
+        <div class="features-parent">
+          <div class="latest-integration-just">Utopia</div>
+          <img class="caret-down-1-icon" alt="" src="caret-down 1.svg">
+        </div>
+        <a href="PORDUCTL.html" class="latest-integration-just">Products</a>
+        <div class="features-parent">
+          <div class="features-parent dropdown">
+            <div class="latest-integration-just">Wallets</div>
+            <img class="caret-down-1-icon" alt="" src="caret-down 2.svg">
+            <div class="dropdown-menu input" aria-hidden="true">
+              <button class="dropdown-item value">Taprobane</button>
+              <button class="dropdown-item value">Bi-fold</button>
+              <button class="dropdown-item value">The Bat</button>
+            </div>
+          </div>
+        </div>
+        <div class="latest-integration-just">Blog</div>
+        <a href="testr.html" class="latest-integration-just">About Us</a>
+      </div>
+    </div>
+
+      <!-- Added: background video and overlay -->
+  <video id="bg-video" autoplay muted loop playsinline>
+    <source src="99.mp4" type="video/mp4">
+    <!-- Fallback text -->
+    Your browser does not support HTML5 video.
+  </video>
+  <div class="video-overlay" aria-hidden="true"></div>
+
+  <!-- Marked aria-hidden initially; JS will flip this after 3s -->
+  <div class="container" aria-hidden="true">
+    <!-- Logo -->
+    <div class="logo">
+      <img src="55.png" alt="Logo">
+    </div>
+
+    <div class="content">
+      <!-- Left Section -->
+      <div class="left">
+        <h2>ABOUT US</h2>
+        <p>
+          FROM THE INCEPTION OF MAN, NOT ONLY DID THE LIFE OF ONE SATISFY ANOTHER'S MOST BASIC NEED, HUNGER; BUT ALSO ENRICHED HUMAN LIFE THROUGH SUSTAINABLE PRACTICES!<br><br>
+          SKIN TO COAT, BONE TO KNIFE, REMAINS OF A MAN'S DAILY KILL WAS ONCE PUT TO COMPLETE USE; EPITOMIZING SUSTAINABILITY.<br><br>
+          AS THE MOST DOMINANT SPECIES, IT IS OUR DUTY BY BIRTH TO ENSURE LONGEVITY OF THE NATURAL FOOD CHAIN AND PROTECT THE BALANCE OF THE GLOBAL ECOSYSTEM. TO ACHIEVE A "0" WASTE LIFESTYLE IN ORDER TO ACHIEVE THE BEST FUTURE FOR ALL.
+        </p>
+      </div>
+
+      <!-- Center Section -->
+      <div class="center">
+        <h1 class="arabic">زِدْني</h1>
+        <p>
+          IS AN ANCIENT ARABIC WORD WHICH <BR>DIRECTLY TRANSLATES TO “INCREASE ME”.<br><br>
+          TO INCREASE ONE’S CONSCIOUSNESS <BR>AS A MEANS OF REALIZING THEIR <BR> INFINITE NATURE, BEING OUR GOAL.
+        </p>
+      </div>
+
+      <!-- Right Section -->
+      <div class="right">
+        <div class="image-box">
+          <img src="66.png" alt="Image 1">
+        </div>
+        <div class="image-box">
+          <img src="66.png" alt="Image 2">
+        </div>
+      </div>
+    </div>
+
+    <!-- Added: Contact section and policy buttons -->
+    <div class="contact">
+      <h2>9. Contact Us</h2>
+      <p>If you have any questions about these Terms & Conditions, contact us:</p>
+      <ul>
+        <li>Email: <a href="mailto:support@zydhney.com">support@zydhney.com</a></li>
+        <li>Phone: [Insert Contact Number]</li>
+        <li>Address: [Insert Business Address]</li>
+      </ul>
+
+      <!-- Added: policy buttons -->
+      <div class="policy-buttons" role="group" aria-label="Policy links">
+        <a class="policy-btn" href="lp.html">Privacy Policy</a>
+        <a class="policy-btn" href="tc.html">Terms & Conditions</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile nav toggle (hamburger) -->
+  <button id="mobileNavToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNavOverlay">
+    <span class="bar" aria-hidden="true"></span>
+  </button>
+
+  <!-- Mobile overlay (hidden by default) -->
+  <div id="mobileNavOverlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="mobile-nav-panel" role="presentation">
+      <nav class="mobile-nav" role="navigation" aria-label="Mobile menu">
+        <a href="index.html" class="nav-item">Zydhney</a>
+        <a href="PORDUCTL.html" class="nav-item">Products</a>
+        <div class="dropdown" data-toggle="wallets">
+          <button class="nav-item" type="button" aria-expanded="false">Wallets <span class="caret">▾</span></button>
+          <div class="dropdown-menu" role="menu" aria-hidden="true">
+            <a class="nav-item" href="product.html">Taprobane</a>
+            <a class="nav-item" href="product.html">Bi-fold</a>
+            <a class="nav-item" href="product.html">The Bat</a>
+          </div>
+        </div>
+        <a href="lp.html" class="nav-item">Privacy Policy</a>
+        <a href="tc.html" class="nav-item">Terms &amp; Conditions</a>
+        <a href="aboutus.html" class="nav-item">About Us</a>
+        <button class="close-btn" id="mobileNavClose">Close</button>
+      </nav>
+    </div>
+  </div>
+
+       <!-- Removed duplicate/misplaced nav at the bottom of the file -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      setTimeout(function () {
+        var c = document.querySelector('.container');
+        if (c) {
+          c.classList.add('visible');
+          c.setAttribute('aria-hidden', 'false');
+        }
+      }, 3000); // 3000 ms = 3 seconds
+
+      // Simple dropdown toggle for touch/click devices
+      var dropdownParents = document.querySelectorAll('.dropdown');
+      dropdownParents.forEach(function (dp) {
+        dp.addEventListener('click', function (ev) {
+          // toggle open class and aria-hidden on the menu
+          var menu = dp.querySelector('.dropdown-menu');
+          if (!menu) return;
+          var isOpen = menu.getAttribute('aria-hidden') === 'false';
+          menu.setAttribute('aria-hidden', isOpen ? 'true' : 'false');
+          dp.classList.toggle('open', !isOpen);
+          ev.stopPropagation();
+        });
+      });
+      // close dropdowns when clicking outside
+      document.addEventListener('click', function () {
+        document.querySelectorAll('.dropdown .dropdown-menu').forEach(function (m) {
+          m.setAttribute('aria-hidden', 'true');
+          m.parentElement.classList.remove('open');
+        });
+      });
+    });
+  </script>
+
+  <!-- Mobile nav script (same as index) -->
+  <script>
+    (function(){
+      var toggle = document.getElementById('mobileNavToggle');
+      var overlay = document.getElementById('mobileNavOverlay');
+      var closeBtn = document.getElementById('mobileNavClose');
+      if (!toggle || !overlay) return;
+
+      function openMenu(){
+        overlay.classList.add('open');
+        overlay.setAttribute('aria-hidden','false');
+        toggle.setAttribute('aria-expanded','true');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeMenu(){
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden','true');
+        toggle.setAttribute('aria-expanded','false');
+        document.body.style.overflow = '';
+        overlay.querySelectorAll('.dropdown.open').forEach(function(d){ d.classList.remove('open'); var b = d.querySelector('button'); if(b) b.setAttribute('aria-expanded','false'); });
+      }
+
+      toggle.addEventListener('click', function(){ overlay.classList.contains('open') ? closeMenu() : openMenu(); });
+      closeBtn && closeBtn.addEventListener('click', closeMenu);
+      overlay.addEventListener('click', function(e){ if (e.target === overlay) closeMenu(); });
+
+      overlay.addEventListener('click', function(e){
+        var btn = e.target.closest('.dropdown > button');
+        if (!btn) return;
+        var parent = btn.parentElement;
+        var isOpen = parent.classList.toggle('open');
+        var menu = parent.querySelector('.dropdown-menu');
+        if(menu) menu.setAttribute('aria-hidden', !isOpen);
+        btn.setAttribute('aria-expanded', isOpen);
+      });
+    })();
+  </script>
+</body>
+</html>

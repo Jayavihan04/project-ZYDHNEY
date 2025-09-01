@@ -1,0 +1,383 @@
+.plugin-file-cover {
+   position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 150%;
+  object-fit: cover;     /* makes it cover the area without stretching */
+  z-index: -1;           /* sends it behind all content */
+}
+.plugin-file-cover .background-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.plugin-file-cover > *:not(.background-video) {
+  position: relative;
+  z-index: 1;
+}
+
+.plugin-file-cover .overlap-wrapper {
+   width: 1896px;
+  height: 1080px;
+}
+
+.plugin-file-cover .overlap {
+  position: relative;
+  height: 1080px;
+ }
+
+.plugin-file-cover .element {
+  position: absolute;
+  width: 1896px;
+  height: 1080px;
+  top: 0;
+  left: 0;
+  aspect-ratio: 1.78;
+  object-fit: cover;
+}
+
+body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+       overflow: hidden;
+    }
+
+.plugin-file-cover .p {
+  position: absolute;
+  width: 360px;
+  height: 531px;
+  top: 215px;
+  left: 751px;
+  display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 40px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      transform-origin: top left; /* scale from top-left */
+}
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #111; /* background color */
+      overflow: hidden;
+    }
+
+    .content {
+      width: 1200px;   /* your design width */
+      height: 800px;   /* your design height */
+      background: #000000;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 40px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      transform-origin: top left; /* scale from top-left */
+    }
+
+
+.plugin-file-cover .group {
+  position: absolute;
+  width: 310px;
+  height: 76px;
+  top: 937px;
+  left: 783px;
+}
+
+.plugin-file-cover .overlap-group {
+  position: relative;
+  width: 308px;
+  height: 76px;
+  background-color: #d9d9d91a;
+  border-radius: 100px;
+  border: 1px solid;
+  border-color: #ffffff;
+  backdrop-filter: blur(22.1px) brightness(100%);
+  -webkit-backdrop-filter: blur(22.1px) brightness(100%);
+}
+
+.plugin-file-cover .text-wrapper {
+  position: absolute;
+  width: 149px;
+  height: 44px;
+  top: 15px;
+  left: 79px;
+  font-family: "Lato", Helvetica;
+  font-weight: 500;
+  color: #ffffff;
+  font-size: 32px;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.plugin-file-cover .div {
+  position: absolute;
+  width: 539px;
+  height: 776px;
+  top: 152px;
+  left: 1255px;
+  background-color: #d9d9d91a;
+  border-radius: 94px;
+  border: 1px solid;
+  border-color: #ffffff;
+  backdrop-filter: blur(22.1px) brightness(100%);
+  -webkit-backdrop-filter: blur(22.1px) brightness(100%);
+}
+
+.plugin-file-cover .group-wrapper {
+  position: absolute;
+  width: 413px;
+  height: 76px;
+  top: 438px;
+  left: 62px;
+}
+
+.plugin-file-cover .overlap-group-wrapper {
+  width: 415px;
+  height: 76px;
+}
+
+.plugin-file-cover .overlap-group-2 {
+  position: relative;
+  width: 413px;
+  height: 76px;
+  background-color: #d9d9d91a;
+  border-radius: 100px;
+  border: 1px solid;
+  border-color: #ffffff;
+  backdrop-filter: blur(22.1px) brightness(100%);
+  -webkit-backdrop-filter: blur(22.1px) brightness(100%);
+}
+
+.plugin-file-cover .text-wrapper-2 {
+  position: absolute;
+  width: 200px;
+  height: 44px;
+  top: 15px;
+  left: 42px;
+  font-family: "Lato", Helvetica;
+  font-weight: 500;
+  color: #ffffff;
+  font-size: 32px;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.plugin-file-cover .group-2 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  min-height: 100dvh;
+  object-fit: cover;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.plugin-file-cover .div-wrapper {
+  position: absolute;
+  width: 413px;
+  height: 76px;
+  top: 331px;
+  left: 62px;
+}
+
+.plugin-file-cover .group-3 {
+  position: absolute;
+  width: 331px;
+  height: 31px;
+  top: 740px;
+  left: 32px;
+}
+
+.plugin-file-cover .text-wrapper-3 {
+  position: absolute;
+  width: 329px;
+  height: 31px;
+  top: 0;
+  left: 0;
+  font-family: "Inter", Helvetica;
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 32px;
+  text-align: right;
+  letter-spacing: 0;
+  line-height: 47px;
+  white-space: nowrap;
+}
+
+.plugin-file-cover .group-4 {
+  position: absolute;
+  width: 171px;
+  height: 48px;
+  top: 732px;
+  left: 477px;
+}
+
+.plugin-file-cover .group-5 {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  top: 0;
+  left: 121px;
+  background-image: url(https://c.animaapp.com/2x6PWMKT/img/chevron-left-2.svg);
+  background-size: 100% 100%;
+}
+
+.plugin-file-cover .text-wrapper-4 {
+  position: absolute;
+  width: 117px;
+  height: 31px;
+  top: 8px;
+  left: 0;
+  font-family: "Inter", Helvetica;
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 32px;
+  text-align: right;
+  letter-spacing: 0;
+  line-height: 47px;
+  white-space: nowrap;
+}
+
+.plugin-file-cover .group-6 {
+  position: absolute;
+  width: 600px;
+  height: 60px;
+  top: 785px;
+  left: 52px;
+}
+
+.plugin-file-cover .overlap-2 {
+  position: relative;
+  width: 598px;
+  height: 60px;
+  border-radius: 30px;
+}
+
+.plugin-file-cover .text-wrapper-5 {
+  position: absolute;
+  width: 195px;
+  height: 34px;
+  top: 13px;
+  left: 21px;
+  font-family: "Inter", Helvetica;
+  font-weight: 400;
+  color: #ffffff96;
+  font-size: 32px;
+  text-align: right;
+  letter-spacing: 0;
+  line-height: 47px;
+  white-space: nowrap;
+}
+
+.plugin-file-cover .rectangle {
+  position: absolute;
+  width: 598px;
+  height: 60px;
+  top: 0;
+  left: 0;
+  border-radius: 30px;
+  border: 1px solid;
+  border-color: #ffffff;
+}
+
+.plugin-file-cover .nav {
+  display: flex;
+  width: 1728px;
+  height: 105px;
+  align-items: center;
+  justify-content: center;
+  gap: 108.66px;
+  padding: 19.09px 0px;
+  position: absolute;
+  top: 0;
+  left: 84px;
+  border-bottom-width: 1.47px;
+  border-bottom-style: solid;
+  border-color: #ffffff26;
+}
+
+.plugin-file-cover .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  position: relative;
+  flex: 0 0 auto;
+  border-radius: 50px;
+  border: 4px solid;
+  border-color: #ffffff26;
+}
+
+.plugin-file-cover .latest-integration {
+  position: relative;
+  width: fit-content;
+  margin-top: -4.00px;
+  font-family: var(--body-m-font-family);
+  font-weight: var(--body-m-font-weight);
+  color: #ffffff;
+  font-size: var(--body-m-font-size);
+  letter-spacing: var(--body-m-letter-spacing);
+  line-height: var(--body-m-line-height);
+  white-space: nowrap;
+  font-style: var(--body-m-font-style);
+}
+
+.plugin-file-cover .navigation-elements {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 44.05px;
+  padding: 11.75px 58.73px;
+  position: relative;
+  flex: 0 0 auto;
+  border-radius: 88.1px;
+  border: 1.47px solid;
+  border-color: #ffffff26;
+}
+
+.plugin-file-cover .frame {
+  display: inline-flex;
+  align-items: center;
+  gap: 4.4px;
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.plugin-file-cover .text-wrapper-6 {
+  position: relative;
+  width: fit-content;
+  margin-top: -1.47px;
+  font-family: var(--body-XS-font-family);
+  font-weight: var(--body-XS-font-weight);
+  color: #ffffff;
+  font-size: var(--body-XS-font-size);
+  letter-spacing: var(--body-XS-letter-spacing);
+  line-height: var(--body-XS-line-height);
+  white-space: nowrap;
+  font-style: var(--body-XS-font-style);
+}
+
+.plugin-file-cover .caret-down {
+  position: relative;
+  width: 20.56px;
+  height: 20.56px;
+}

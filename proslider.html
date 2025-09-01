@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            background-color: #D2D2D2;
+            background-image:
+            repeating-linear-gradient(
+                to right, transparent 0 100px,
+                #25283b22 100px 101px
+            ),
+            repeating-linear-gradient(
+                to bottom, transparent 0 100px,
+                #25283b22 100px 101px
+            );
+        }
+        
+        body::before{
+            position: absolute;
+            width: min(1400px, 90vw);
+            top: 10%;
+            left: 50%;
+            height: 90%;
+            transform: translateX(-50%);
+            content: '';
+            background-image: url(images/bg.png);
+            background-size: 100%;
+            background-repeat: no-repeat;
+            background-position: top center;
+            pointer-events: none;
+        }
+    </style>
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+
+    <div class="banner">
+        <div class="slider" style="--quantity: 10">
+            <div class="item" style="--position: 1"><img src="images/68.png" alt=""></div>
+            <div class="item" style="--position: 2"><img src="images/68.png" alt=""></div>
+            <div class="item" style="--position: 3"><img src="images/68.png" alt=""></div>
+            <div class="item" style="--position: 4"><img src="images/68.png" alt=""></div>
+            <div class="item" style="--position: 5"><img src="images/68.png" alt=""></div>
+            <div class="item" style="--position: 6"><img src="images/68.png" alt=""></div>
+            <div class="item" style="--position: 7"><img src="images/68.png" alt=""></div>
+            <div class="item" style="--position: 8"><img src="images/68.png" alt=""></div>
+            <div class="item" style="--position: 9"><img src="images/68.png" alt=""></div>
+            <div class="item" style="--position: 10"><img src="images/68.png" alt=""></div>
+        </div>
+        <div class="content">
+            <h1 data-content="ZYDHNEY">
+                ZYDHNEY
+            </h1>
+            <div class="author">
+                <h2>INCREASE TO INFINITY  </h2>
+          
+            </div>
+            <div class="model"></div>
+        </div>
+    </div>
+</body>
+
+<!-- add: wheel-driven rotation for the 3D carousel -->
+<script>
+(function(){
+  const slider = document.querySelector('.banner .slider');
+  if (!slider) return;
+
+  let angle = 0;            // degrees
+  let velocity = 0;         // degrees per frame approx
+  const sensitivity = 0.035; // reduced wheel -> velocity multiplier
+  const friction = 0.90;    // friction for slow-down
+  const maxVelocity = 6;    // cap velocity
+  let raf = null;
+
+  function render() {
+    angle += velocity;
+    if (angle > 36000 || angle < -36000) angle %= 360;
+    slider.style.transform = `perspective(1000px) rotateX(-16deg) rotateY(${angle}deg)`;
+    velocity *= friction;
+    if (Math.abs(velocity) > 0.02) {
+      raf = requestAnimationFrame(render);
+    } else {
+      velocity = 0;
+      raf = null;
+    }
+  }
+
+  // listen on the whole document so scrolling anywhere affects the carousel
+  document.addEventListener('wheel', function(e){
+    // do NOT preventDefault here so page still scrolls normally
+    velocity += -e.deltaY * sensitivity;
+    if (velocity > maxVelocity) velocity = maxVelocity;
+    if (velocity < -maxVelocity) velocity = -maxVelocity;
+    if (!raf) raf = requestAnimationFrame(render);
+  }, { passive: true });
+
+  // stop inertia if user starts pressing/touching the slider
+  slider.addEventListener('pointerdown', () => {
+    velocity = 0;
+    if (raf) { cancelAnimationFrame(raf); raf = null; }
+  });
+})();
+</script>
+</html>

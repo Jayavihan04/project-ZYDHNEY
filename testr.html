@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+     <link rel="stylesheet" href="testr.css" />
+     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap" />
+     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" />
+     <link rel="stylesheet" href="./nav.css" />
+      	<link rel="stylesheet" href="./global.css" />
+    <style>html,body{font-family:'Lato',sans-serif!important}</style>
+
+  <!-- Added: background video styles and delayed-content styles -->
+  <style>
+    /* Fullscreen background video */
+    #bg-video {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 100%;
+      min-width: 100%;
+      min-height: 100%;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    /* Optional overlay to improve text contrast */
+    .video-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.35); /* tweak opacity as needed */
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Ensure page content sits above the video and overlay */
+    .container {
+      position: relative;
+      z-index: 1;
+
+      /* Initially hidden; will become visible after 3s via JS */
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      pointer-events: none;
+
+      /* center all text inside the main content */
+      text-align: center;
+
+      /* Added padding to avoid content being hidden under fixed nav */
+      padding-top: 72px; /* reserve space for fixed nav */
+    }
+
+    /* Visible state applied after 3s */
+    .container.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* New: center the logo and make it responsive */
+    .logo {
+      text-align: center;
+      width: 100%;
+      margin-bottom: 16px; /* small spacing between logo and content */
+    }
+    .logo img {
+      display: block;
+      margin: 0 auto;
+      max-width: 220px; /* adjust as needed */
+      width: 35%;
+      height: auto;
+    }
+
+    /* Center text for page sections (headings, paragraphs) */
+    .content,
+    .content h1, .content h2, .content h3,
+    .content p, .left, .center, .right {
+      text-align: center;
+    }
+
+    /* Ensure nav sits above the video and is fixed at top */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: transparent; /* change to color if you want a bar */
+      padding: 12px 0;
+    }
+
+    /* center nav items and keep layout inline */
+    .nav .nav-elements {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+    }
+
+    /* Center images inside image boxes */
+    .image-box img {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+  </head>
+
+  <body>
+
+    <!-- MOVED: Navigation Menu (placed above the video so it's visible) -->
+    <div class="nav" role="navigation" aria-label="Main navigation">
+      <div class="badgem">
+        <a href="index.html" class="latest-integration-just">Zydhney</a>
+      </div>
+      <div class="nav-elements">
+        <div class="features-parent">
+          <div class="latest-integration-just">Utopia</div>
+          <img class="caret-down-1-icon" alt="" src="caret-down 1.svg">
+        </div>
+        <a href="PORDUCTL.html" class="latest-integration-just">Products</a>
+        <div class="features-parent">
+          <div class="features-parent dropdown">
+            <div class="latest-integration-just">Wallets</div>
+            <img class="caret-down-1-icon" alt="" src="caret-down 2.svg">
+            <div class="dropdown-menu input" aria-hidden="true">
+              <button class="dropdown-item value">Taprobane</button>
+              <button class="dropdown-item value">Bi-fold</button>
+              <button class="dropdown-item value">The Bat</button>
+            </div>
+          </div>
+        </div>
+        <div class="latest-integration-just">Blog</div>
+        <a href="testr.html" class="latest-integration-just">About Us</a>
+      </div>
+    </div>
+
+      <!-- Added: background video and overlay -->
+  <video id="bg-video" autoplay muted loop playsinline>
+    <source src="99.mp4" type="video/mp4">
+    <!-- Fallback text -->
+    Your browser does not support HTML5 video.
+  </video>
+  <div class="video-overlay" aria-hidden="true"></div>
+
+  <!-- Marked aria-hidden initially; JS will flip this after 3s -->
+  <div class="container" aria-hidden="true">
+    <!-- Logo -->
+    <div class="logo">
+      <img src="55.png" alt="Logo">
+    </div>
+
+    <div class="content">
+      <!-- Left Section -->
+      <div class="left">
+        <h2>ABOUT US</h2>
+        <p>
+          FROM THE INCEPTION OF MAN, NOT ONLY DID THE LIFE OF ONE SATISFY ANOTHER'S MOST BASIC NEED, HUNGER; BUT ALSO ENRICHED HUMAN LIFE THROUGH SUSTAINABLE PRACTICES!<br><br>
+          SKIN TO COAT, BONE TO KNIFE, REMAINS OF A MAN'S DAILY KILL WAS ONCE PUT TO COMPLETE USE; EPITOMIZING SUSTAINABILITY.<br><br>
+          AS THE MOST DOMINANT SPECIES, IT IS OUR DUTY BY BIRTH TO ENSURE LONGEVITY OF THE NATURAL FOOD CHAIN AND PROTECT THE BALANCE OF THE GLOBAL ECOSYSTEM. TO ACHIEVE A "0" WASTE LIFESTYLE IN ORDER TO ACHIEVE THE BEST FUTURE FOR ALL.
+        </p>
+      </div>
+
+      <!-- Center Section -->
+      <div class="center">
+        <h1 class="arabic">زِدْني</h1>
+        <p>
+          IS AN ANCIENT ARABIC WORD WHICH <BR>DIRECTLY TRANSLATES TO “INCREASE ME”.<br><br>
+          TO INCREASE ONE’S CONSCIOUSNESS <BR>AS A MEANS OF REALIZING THEIR <BR> INFINITE NATURE, BEING OUR GOAL.
+        </p>
+      </div>
+
+      <!-- Right Section -->
+      <div class="right">
+        <div class="image-box">
+          <img src="66.png" alt="Image 1">
+        </div>
+        <div class="image-box">
+          <img src="66.png" alt="Image 2">
+        </div>
+      </div>
+    </div>
+  </div>
+
+ 
+       <!-- Removed duplicate/misplaced nav at the bottom of the file -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      setTimeout(function () {
+        var c = document.querySelector('.container');
+        if (c) {
+          c.classList.add('visible');
+          c.setAttribute('aria-hidden', 'false');
+        }
+      }, 3000); // 3000 ms = 3 seconds
+
+      // Simple dropdown toggle for touch/click devices
+      var dropdownParents = document.querySelectorAll('.dropdown');
+      dropdownParents.forEach(function (dp) {
+        dp.addEventListener('click', function (ev) {
+          // toggle open class and aria-hidden on the menu
+          var menu = dp.querySelector('.dropdown-menu');
+          if (!menu) return;
+          var isOpen = menu.getAttribute('aria-hidden') === 'false';
+          menu.setAttribute('aria-hidden', isOpen ? 'true' : 'false');
+          dp.classList.toggle('open', !isOpen);
+          ev.stopPropagation();
+        });
+      });
+      // close dropdowns when clicking outside
+      document.addEventListener('click', function () {
+        document.querySelectorAll('.dropdown .dropdown-menu').forEach(function (m) {
+          m.setAttribute('aria-hidden', 'true');
+          m.parentElement.classList.remove('open');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

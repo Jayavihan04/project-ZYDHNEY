@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Slider</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+       color: #fff;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Filter Section */
+    .filter {
+      width: 220px;
+      padding: 40px 20px;
+      border-radius: 20px;
+      position: fixed;
+      top: 50px;
+      bottom: 50px;
+      left: 20px;
+      overflow-y: auto;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(12px) saturate(150%);
+      -webkit-backdrop-filter: blur(12px) saturate(150%);
+      transition: transform 0.3s ease-in-out;
+    }
+
+    .filter h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .filter button {
+      width: 100%;
+      background: #ffffff46;
+      border: none;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 15px;
+      font-size: 16px;
+      color: #ffffff;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .filter button:hover {
+      background: #77777765;
+      transform: scale(1.05);
+    }
+
+    /* Smooth Dropdown */
+    .filter .dropdown {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      margin-top: 8px;
+      padding: 0 10px;
+      backdrop-filter: blur(8px);
+      transition: all 0.4s ease;
+    }
+
+    .filter .dropdown a {
+      display: block;
+      padding: 8px;
+      text-decoration: none;
+      color: white;
+    }
+
+ 
+
+    .filter-group:hover .dropdown {
+      max-height: 200px;
+      opacity: 1;
+      padding: 10px;
+    }
+
+    /* Products Section */
+    .products {
+      margin-left: 30px;
+      display: flex;
+      overflow-x: auto;
+      gap: 20px;
+      padding: 80px 310px;
+      z-index: 1;
+    }
+
+    .product {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      min-width: 250px;
+      text-align: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      padding-bottom: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(12px) saturate(150%);
+      -webkit-backdrop-filter: blur(12px) saturate(150%);
+      transform: translateX(80px) translateZ(0);
+      opacity: 0;
+      position: relative;              /* required for overlay */
+      overflow: hidden;                /* hide img overflow when zooming */
+      will-change: transform, opacity;
+      /* slower, smoother transitions */
+      transition: transform 600ms cubic-bezier(.16,.84,.24,1), box-shadow 600ms ease, filter 600ms ease, opacity 600ms ease;
+    }
+
+    .product.show {
+      /* slower entrance with matching easing */
+      animation: slideInRight 1s cubic-bezier(.16,.84,.24,1) forwards;
+    }
+
+    @keyframes slideInRight {
+      from {
+        transform: translateX(80px) translateZ(0);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0) translateZ(0);
+        opacity: 1;
+      }
+    }
+
+    /* subtle overlay on hover to focus product */
+    .product::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,0.18) 100%);
+      opacity: 0;
+      pointer-events: none;
+      /* slower fade-in */
+      transition: opacity 350ms cubic-bezier(.16,.84,.24,1);
+    }
+
+    .product:hover::after {
+      opacity: 1;
+    }
+
+    .product:hover {
+      /* gentler final pose and same slow easing */
+      transform: translateX(0) scale(1.04) translateY(-8px);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+      filter: saturate(1.05);
+    }
+
+    .product img {
+      width: 100%;
+      border-radius: 20px 20px 0 0;
+      object-fit: cover;
+      /* slower, smooth zoom */
+      transition: transform 900ms cubic-bezier(.16,.84,.24,1), opacity 250ms ease;
+      display: block;
+      will-change: transform;
+    }
+
+    .product:hover img {
+      transform: scale(1.08);
+    }
+
+    .product h3,
+    .product p {
+      position: relative;
+      z-index: 2; /* keep text above overlay */
+    }
+
+    .view-btn {
+      margin-top: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      /* slower fade/slide for button, initial hidden */
+      transition: background 350ms ease, transform 520ms cubic-bezier(.16,.84,.24,1), opacity 420ms ease;
+      opacity: 0;
+      transform: translateY(12px) scale(0.98);
+      z-index: 2;
+      display: inline-block;
+    }
+
+    .product:hover .view-btn {
+      /* add a small delay so button enters after image */
+      transition-delay: 180ms;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .view-btn:hover {
+      background: rgba(255, 255, 255, 0.35);
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .bg-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    /* mobile full-cover background image (hidden on desktop) */
+    .bg-mobile {
+      display: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 1; /* sits behind content when shown */
+    }
+
+    /* MOBILE UI */
+    @media (max-width: 768px) {
+      /* set a full-viewport background image on the body for mobile */
+      body {
+        flex-direction: column;
+       /* full-cover mobile background (use exact filename; quotes allow spaces) */
+       background-image: url("2222.png");
+       background-size: cover;
+       background-position: center center;
+       background-repeat: no-repeat;
+      }
+
+      /* hide video and mobile img elements to avoid stacking issues */
+      .bg-video, .bg-mobile {
+        display: none !important;
+      }
+
+      /* Hide filter by default */
+      .filter {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 250px;
+        transform: translateX(-100%);
+      }
+
+      .filter.show {
+        transform: translateX(0);
+      }
+
+      /* Hamburger button */
+      .menu-toggle {
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        z-index: 30;
+        background: rgba(255, 255, 255, 0.3);
+        border: none;
+        padding: 12px 16px;
+        border-radius: 10px;
+        font-size: 18px;
+        color: #fff;
+        cursor: pointer;
+        backdrop-filter: blur(10px);
+        display: block;
+      }
+
+      .products {
+        margin-left: 0;
+        flex-direction: column;
+        overflow-x: hidden;
+        padding: 80px 20px 30px 20px;
+      }
+
+      .product {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+    }
+
+    /* Hide hamburger menu on desktop */
+    @media (min-width: 769px) {
+      .menu-toggle {
+        display: none;
+      }
+    }
+
+ 
+  </style>
+</head>
+<body>
+
+  <video autoplay muted loop playsinline class="bg-video">
+    <source src="H1.mp4" type="video/mp4">
+  </video>
+
+  <!-- Mobile full-cover background image -->
+  <img src="2222.png" alt="Mobile background" class="bg-mobile">
+
+  <!-- Hamburger menu (mobile only) -->
+  <button class="menu-toggle" onclick="toggleFilter()">☰</button>
+
+  <!-- Filter Section -->
+  <div class="filter" id="filterMenu">
+    <h2>FILTER</h2>
+
+    <div class="filter-group">
+      <button class="filter-btn">WALLET</button>
+      <div class="dropdown">
+        <a href="#">Leather Wallets</a>
+        <a href="#">Slim Wallets</a>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <button class="filter-btn">STRAPS</button>
+      <div class="dropdown">
+        <a href="#">Watch Straps</a>
+        <a href="#">Bag Straps</a>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <button class="filter-btn">ATTIRE</button>
+      <div class="dropdown">
+        <a href="#">Shirts</a>
+        <a href="#">Jackets</a>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <button class="filter-btn">TRAVEL</button>
+      <div class="dropdown">
+        <a href="#">Bags</a>
+        <a href="#">Suitcases</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Products Section -->
+  <div class="products" id="products">
+    <div class="product">
+      <img src="W1.png" alt="Product Image" class="product-gif" data-static="W1.png">
+      <h3>NAME 1</h3>
+      <p>DESCRIPTION DESCRIPTION DESCRIPTION</p>
+      <p>$75.00</p>
+      <button class="view-btn">View Product</button>
+    </div>
+
+     <div class="product">
+      <img src="W2.png" alt="Product Image" class="product-gif" data-static="W2.png">
+      <h3>NAME 1</h3>
+      <p>DESCRIPTION DESCRIPTION DESCRIPTION</p>
+      <p>$75.00</p>
+      <button class="view-btn">View Product</button>
+    </div>
+
+    <div class="product">
+      <img src="W3.png" alt="Product Image" class="product-gif" data-static="W3.png">
+      <h3>NAME 1</h3>
+      <p>DESCRIPTION DESCRIPTION DESCRIPTION</p>
+      <p>$75.00</p>
+      <button class="view-btn">View Product</button>
+    </div>
+   
+   
+  </div>
+
+  <script>
+    // Toggle filter menu (mobile)
+    function toggleFilter() {
+      document.getElementById("filterMenu").classList.toggle("show");
+    }
+
+    // Horizontal scroll with mouse wheel (desktop only)
+    const products = document.getElementById('products');
+    products.addEventListener('wheel', (evt) => {
+      if (window.innerWidth > 768) {
+        evt.preventDefault();
+        products.scrollLeft += evt.deltaY; 
+      }
+    });
+
+    // IntersectionObserver for product reveal animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('.product').forEach(product => {
+      observer.observe(product);
+    });
+
+    // Pause GIF on hover, resume on mouse leave (per product, with specific static image)
+    document.querySelectorAll('.product').forEach(product => {
+      const img = product.querySelector('.product-gif');
+      product.addEventListener('mouseenter', () => {
+        img.dataset.src = img.src;
+        img.src = img.getAttribute('data-static');
+      });
+      product.addEventListener('mouseleave', () => {
+        img.src = img.dataset.src || '24.gif';
+      });
+    });
+
+    // JS fallback: enforce hiding video and showing mobile image on small screens
+    function enforceMobileBackground() {
+      const video = document.querySelector('.bg-video');
+      const img = document.querySelector('.bg-mobile');
+      if (window.innerWidth <= 768) {
+        if (video) video.style.display = 'none';
+        if (img) img.style.display = 'block';
+      } else {
+        if (video) video.style.display = '';
+        if (img) img.style.display = 'none';
+      }
+    }
+    // run on load and on resize
+    enforceMobileBackground();
+    window.addEventListener('resize', enforceMobileBackground);
+  </script>
+</body>
+</html>

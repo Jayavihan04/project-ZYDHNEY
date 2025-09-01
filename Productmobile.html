@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+  	<meta charset="utf-8">
+  	<meta name="viewport" content="initial-scale=1, width=device-width">
+  	
+  	
+  	<link rel="stylesheet" href="./global.css" />
+  	<link rel="stylesheet"  href="./Productmobile.css" />
+  	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" />
+    <link rel="stylesheet" href="./nav.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" />
+    <style>html,body{font-family:'Lato',sans-serif!important}</style>
+        <link rel="stylesheet" href="./product.css" />
+  <style>/* mobile nav compact */#mobileNavToggle{position:fixed;top:14px;right:14px;z-index:2200;width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center}#mobileNavToggle .bar{width:22px;height:2px;background:rgba(255,255,255,0.9)}#mobileNavOverlay{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:linear-gradient(rgba(6,6,6,0.55),rgba(6,6,6,0.72));z-index:2100}#mobileNavOverlay.open{display:flex}.mobile-nav-panel{width:92%;max-width:420px;padding:18px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.12);backdrop-filter:blur(12px)}.mobile-nav{display:flex;flex-direction:column;gap:10px}.mobile-nav .nav-item{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.02);color:#fff;font-weight:700}@media(min-width:900px){#mobileNavToggle,#mobileNavOverlay{display:none!important}}</style>
+    <head>
+ 
+  	
+  	
+  	
+</head>
+<body>
+  	
+  	<div class="plugin-file-cover-3">
+
+
+<!-- Navigation Menu Start -->
+<div class="nav">
+  <div class="badgem">
+    <div class="latest-integration-just">Zydhney</div>
+  </div>
+  <div class="nav-elements">
+    <div class="features-parent">
+      <div class="latest-integration-just">Features</div>
+      <img class="caret-down-1-icon" alt="" src="caret-down 1.svg">
+    </div>
+    <div class="latest-integration-just">Products</div>
+    <div class="features-parent">
+      <div class="features-parent dropdown">
+        <div class="latest-integration-just">New Collection</div>
+        <img class="caret-down-1-icon" alt="" src="caret-down 2.svg">
+        <div class="dropdown-menu input">
+          <button class="dropdown-item value">Summer 2025</button>
+          <button class="dropdown-item value">Winter 2025</button>
+          <button class="dropdown-item value">Limited Editions</button>
+        </div>
+      </div>
+    </div>
+    <div class="latest-integration-just">Blog</div>
+    <a href="aboutus.html" class="latest-integration-just">About Us</a>
+  </div>
+</div>
+
+<!-- end Menu Start -->
+
+
+    		<img class="icon" alt="" src="0009 1.png">
+    		
+    	<div class="crafted-from-premium-container">
+  <span class="crafted-from-premium-container1">
+    <p class="p">
+      <span>
+        <b id="productTitle">Classic Wallet</b>
+      </span>
+    </p>
+    <p class="crafted-from-premium-full-grai">
+      <span>
+        <span id="productDescription">
+          Crafted from premium full-grain leather, our wallets blend minimalist design with maximum utility. Each wallet is hand-stitched for durability and tailored to fit seamlessly into your daily life — carrying your essentials with timeless style. Whether you're heading to a business meeting or a casual outing, Zydhney wallets add a refined touch to your every move.
+        </span>
+      </span>
+    </p>
+  </span>
+</div> 
+
+
+<b class="b" id="productPrice">$98.99</b>
+    		<img class="plugin-file-cover-3-child" alt="" src="Vector 1.svg">
+    		
+    		<div class="plugin-file-cover-3-item">
+    		</div>
+    		<div class="shopping-cart">
+      			<img class="icon1" alt="" src="Icon.svg">
+      			
+    		</div>
+    		
+          <div class="image-slider">
+  <img
+    id="mainImage"
+    class="slider-image main-image"
+    src="p1 1.png"
+    alt="Main Image"
+    onmouseover="showHoverImage()"
+    onmouseout="restoreMainImage()"
+  >
+  <img class="slider-image side-image" src="ww3.png" alt="Side Image 1" onclick="switchImage(1)">
+  <img class="slider-image side-image" src="ww5.png" alt="Side Image 2" onclick="switchImage(2)">
+</div>
+
+</div>
+    		
+    		<div class="chevron-left-wrapper">
+      			<div class="chevron-left">
+        				<img class="icon2" alt="" src="Icon.svg">
+        				
+      			</div>
+    		</div>
+         
+
+ 
+
+
+
+  	</div>
+  	
+<script>
+const images = [
+  "p1 1.png",
+  "ww3.png",
+  "ww5.png"
+];
+
+const titles = [
+  "TAPROBANE",
+  "BI-FOLD ",
+  "THE BAT"
+];
+
+const descriptions = [
+  "A premium wallet inspired by the timeless elegance of Sri Lanka’s historic Taprobane. Crafted from fine leather, it offers a perfect blend of tradition and modern design, with ample space for your essentials and a sleek silhouette for everyday carry.",
+  "A classic bi-fold wallet reinvented for the modern minimalist. Slim yet spacious, it keeps your cash, cards, and IDs neatly organized without the bulk, making it the ideal choice for those who value both style and practicality.",
+  "A bold and distinctive wallet designed for those who dare to stand out. With its unique wing-inspired fold and sharp detailing, The Bat combines edgy style with everyday functionality, making it more than just a wallet — it’s a statement piece."
+];
+const prices = [
+  "$98.99",
+  "$109.99",
+  "$129.99"
+];
+
+const mainImages = [
+  "p1 1.png",
+  "ww3.png",
+  "ww5.png"
+];
+const hoverImages = [
+  "WW4.png", // image to show on hover for main image 1
+  "WW4.png",  // image to show on hover for main image 2
+  "WW4.png"   // image to show on hover for main image 3
+];
+ 
+let current = 0;
+
+function renderSlider() {
+  document.getElementById('mainImage').src = mainImages[current];
+  // ...your existing code for side images...
+}
+
+function showHoverImage() {
+  document.getElementById('mainImage').src = hoverImages[current];
+}
+
+function restoreMainImage() {
+  document.getElementById('mainImage').src = mainImages[current];
+}
+
+
+function renderSlider() {
+  document.getElementById('mainImage').src = images[current];
+  const side1 = document.querySelectorAll('.side-image')[0];
+  const side2 = document.querySelectorAll('.side-image')[1];
+  side1.src = images[(current + 1) % images.length];
+  side2.src = images[(current + 2) % images.length];
+
+  // Update title, description, and price
+  document.getElementById('productTitle').textContent = titles[current];
+  document.getElementById('productDescription').textContent = descriptions[current];
+  document.getElementById('productPrice').textContent = prices[current];
+
+
+  // Update title and description
+  document.getElementById('productTitle').textContent = titles[current];
+  document.getElementById('productDescription').textContent = descriptions[current];
+}
+
+function switchImage(offset) {
+  const mainImage = document.getElementById('mainImage');
+  mainImage.classList.remove('show');
+  mainImage.classList.add('slide-out-left');
+  setTimeout(() => {
+    current = (current + offset) % images.length;
+    if (current < 0) current += images.length;
+    mainImage.classList.remove('slide-out-left');
+    mainImage.classList.add('slide-in-right');
+    renderSlider();
+    setTimeout(() => {
+      mainImage.classList.remove('slide-in-right');
+      mainImage.classList.add('show');
+    }, 20);
+  }, 400);
+}
+
+// Initial render
+document.getElementById('mainImage').classList.add('show');
+renderSlider();
+
+
+
+</script>
+<button id="mobileNavToggle" aria-label="Open menu"><span class="bar" aria-hidden="true"></span></button>
+<div id="mobileNavOverlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="mobile-nav-panel">
+      <nav class="mobile-nav">
+        <a class="nav-item" href="index.html">Zydhney</a>
+        <a class="nav-item" href="PORDUCTL.html">Products</a>
+        <div class="dropdown"><button class="nav-item" type="button" aria-expanded="false">Wallets ▾</button>
+          <div class="dropdown-menu"><a class="nav-item" href="product.html">Taprobane</a><a class="nav-item" href="product.html">Bi-fold</a><a class="nav-item" href="product.html">The Bat</a></div>
+        </div>
+        <a class="nav-item" href="lp.html">Privacy Policy</a>
+        <a class="nav-item" href="tc.html">Terms &amp; Conditions</a>
+        <a class="nav-item" href="aboutus.html">About Us</a>
+        <button id="mobileNavClose" class="close-btn">Close</button>
+      </nav>
+    </div>
+  </div>
+  <script>(function(){var t=document.getElementById('mobileNavToggle'),o=document.getElementById('mobileNavOverlay'),c=document.getElementById('mobileNavClose');if(!t||!o)return;function open(){o.classList.add('open');o.setAttribute('aria-hidden','false');t.setAttribute('aria-expanded','true');document.body.style.overflow='hidden'}function close(){o.classList.remove('open');o.setAttribute('aria-hidden','true');t.setAttribute('aria-expanded','false');document.body.style.overflow='';o.querySelectorAll('.dropdown.open').forEach(function(d){d.classList.remove('open');var b=d.querySelector('button');if(b)b.setAttribute('aria-expanded','false')})}t.addEventListener('click',function(){o.classList.contains('open')?close():open()});c&&c.addEventListener('click',close);o.addEventListener('click',function(e){if(e.target===o)close()});o.addEventListener('click',function(e){var btn=e.target.closest('.dropdown>button');if(!btn)return;var p=btn.parentElement;var isOpen=p.classList.toggle('open');var m=p.querySelector('.dropdown-menu');if(m)m.setAttribute('aria-hidden',!isOpen);btn.setAttribute('aria-expanded',isOpen)})})();</script>
+  	
+  	
+</body>
+</html>

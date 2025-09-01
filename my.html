@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+     <link rel="stylesheet" href="my.css" />
+     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap" />
+     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" />
+     <link rel="stylesheet" href="./nav.css" />
+      	<link rel="stylesheet" href="./global.css" />
+    <style>html,body{font-family:'Lato',sans-serif!important}</style>
+
+    <!-- added: ensure .po image is visible above the video and provide a safe display -->
+    <style>
+      /* ...keep these rules minimal to avoid surprising existing styles... */
+      .po {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        position: relative;
+        z-index: 9999 !important; /* bring image above looping video or overlays */
+        visibility: visible !important;
+      }
+      /* ensure video stays behind if it had a high z-index */
+      .video-wrapper { z-index: 0 !important; }
+
+      /* hide all .container children except the .video-wrapper for the first 4s */
+      .container.delayed-hide > :not(.video-wrapper) {
+        opacity: 0;
+        pointer-events: none;
+        user-select: none;
+      }
+      /* smooth fade in when revealed */
+      .container > :not(.video-wrapper) {
+        transition: opacity 350ms ease;
+      }
+      .container.visible > :not(.video-wrapper) {
+        opacity: 1;
+        pointer-events: auto;
+        user-select: auto;
+      }
+ 
+
+      .gallery-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 40px rgba(8,10,15,0.55);
+        background: rgba(255,255,255,0.10);
+      }
+      .gallery-btn:active {
+        transform: translateY(0);
+      }
+      .gallery-btn:focus {
+        outline: 2px solid rgba(255,255,255,0.18);
+        outline-offset: 2px;
+      }
+
+      /* Overlay for gallery */
+      .gallery-overlay {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: rgba(10,10,10,0.75);
+        z-index: 13000;
+        padding: 24px;
+      }
+      .gallery-overlay.open { display: flex; }
+
+      .gallery-box {
+        max-width: 1000px;
+        width: calc(100% - 80px);
+        max-height: calc(100% - 120px);
+        background: rgba(0,0,0,0.55);
+        border-radius: 10px;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .gallery-img {
+        max-width: 100%;
+        max-height: 70vh;
+        object-fit: contain;
+        border-radius: 6px;
+        background: #111;
+      }
+
+      .gallery-controls {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .gallery-controls button {
+        background: rgba(255,255,255,0.08);
+        color: #fff;
+        border: 1px solid rgba(255,255,255,0.06);
+        padding: 8px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      /* Blur background while gallery is open (keeps video playing) */
+      body.gallery-open .container {
+        filter: blur(8px);
+        transition: filter 220ms ease;
+        pointer-events: none; /* prevent interaction with background */
+      }
+      /* ensure overlay remains interactive */
+      .gallery-overlay, .gallery-overlay * {
+        pointer-events: auto;
+      }
+
+      /* Mobile nav (glassmorphism) - same as other pages */
+#mobileNavToggle{position:fixed;top:14px;right:14px;z-index:42000;width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.10);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px) saturate(120%);-webkit-backdrop-filter:blur(8px) saturate(120%);cursor:pointer}
+#mobileNavToggle .bar{width:22px;height:2px;background:rgba(255,255,255,0.9);border-radius:2px}
+/* stronger overlay so underlying images don't bleed through the menu */
+#mobileNavOverlay{position:fixed;inset:0;background:rgba(6,6,6,0.94);z-index:43000;display:none;align-items:center;justify-content:center;padding:24px}
+#mobileNavOverlay.open{display:flex}
+/* make panel darker/less transparent so items are readable and background is hidden */
+.mobile-nav-panel{width:92%;max-width:420px;border-radius:16px;padding:18px;background:rgba(10,12,15,0.96);border:1px solid rgba(255,255,255,0.06);box-shadow:0 14px 50px rgba(0,0,0,0.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;flex-direction:column;gap:10px}
+.mobile-nav{color:#fff;display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.mobile-nav .nav-item{color:#fff;text-decoration:none;font-weight:700;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.04);display:flex;justify-content:space-between;align-items:center}
+.mobile-nav .dropdown-menu{display:none;flex-direction:column;gap:8px;margin-top:8px;padding:10px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.04)}
+.mobile-nav .dropdown.open .dropdown-menu{display:flex}
+.mobile-nav .close-btn{margin-top:6px;align-self:center;padding:8px 14px;border-radius:12px;background:rgba(255,255,255,0.06);color:#fff;font-weight:700;border:1px solid rgba(255,255,255,0.08)}
+/* hide mobile toggle on large screens, show on mobile; hide desktop nav on small screens */
+@media(min-width:900px){#mobileNavToggle,#mobileNavOverlay{display:none!important}}
+@media(max-width:899px){ .nav{display:none!important} #mobileNavToggle{display:flex!important} #mobileNavOverlay.open{display:flex!important} }
+
+      /* add dropdown button styles (keeps glass look and works on mobile) */
+.dropdown {
+  position: relative;
+  display: inline-block;
+  margin: 6px;
+}
+.dropdown-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0);
+  border: 1px solid rgba(255, 255, 255, 0.726);
+  color: #fff;
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-weight: 700;
+}
+.dropdown-btn img { width: 20px; height: 20px; object-fit: contain; display:block; }
+.dropdown-btn:focus { outline: 2px solid rgba(255,255,255,0.12); outline-offset: 2px; }
+
+.dropdown-list {
+  position: absolute;
+  top: calc(100% + 12px); /* give more space below trigger */
+  left: 0;
+  min-width: 220px; /* make it bigger */
+  background: rgba(255, 255, 255, 0.12); /* glass-like background */
+  backdrop-filter: blur(12px) saturate(160%); /* glassmorphism effect */
+  -webkit-backdrop-filter: blur(12px) saturate(160%); /* Safari support */
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 12px 40px rgba(116, 106, 106, 0);
+  padding: 12px 14px; /* more padding */
+  list-style: none;
+  margin: 0;
+  z-index: 10000;
+}
+
+.dropdown-list li a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.dropdown-list li a:hover {
+  background: rgba(48, 43, 43, 0.63);
+}
+/* allow a simple hidden toggle via [hidden] */
+.dropdown-list[hidden] { display: none; }
+
+/* keep .poo in the same place but stack children vertically and make buttons larger */
+.poo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 2%;
+   /* keep left-aligned relative to current placement */
+}
+.poo .dropdown { margin: 10%; }
+.poo .dropdown-btn {
+  font-size: 68px;
+  padding: 12px 94px;
+  border-radius: 12px;
+}
+.poo .dropdown-btn img { width: 8px; height: 28px; }
+.poo .dropdown-list { min-width: 200px; }
+
+/* Mobile: center the .poo block in the viewport and center dropdowns under buttons */
+@media (max-width: 768px) {
+  .poo {
+    position: fixed;
+    top: 75%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 45000;            /* above other content */
+    align-items: center;       /* center children horizontally */
+    gap: 12px;
+    margin: 0;
+    padding: 6px;
+    width: auto;
+  }
+  .poo .dropdown { margin: 0; width: auto; }
+  /* scale buttons down so they fit on small screens */
+  .poo .dropdown-btn {
+    font-size: 28px !important;
+    padding: 10px 120px !important;
+    border-radius: 10px;
+  }
+  .poo .dropdown-btn img { width: 22px; height: 22px; }
+  /* center dropdown list under the button */
+  .poo .dropdown-list {
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    min-width: 180px;
+  }
+}
+    </style>
+  </head>
+  <body>
+    
+    <div class="plugin-file-cover" data-model-id="4:689">
+<div class="container">
+
+ <!-- replace video-wrapper with static image background -->
+ <div class="video-wrapper">
+   <img src="./P1B.PNG" alt="Background" style="width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0;z-index:0;" />
+ </div>
+     
+     <!-- use explicit relative path, add alt text and allow onerror to report failures -->
+     <img class="po" src="./23.png" alt="Decorative image" />
+
+<div class="poo">
+  <!-- Leather (now above Thred) -->
+  <div class="dropdown" id="letherDropdown">
+    <button class="dropdown-btn" id="letherBtn" aria-haspopup="true" aria-expanded="false">
+      Leather
+    </button>
+    <ul class="dropdown-list" id="letherList" role="menu" aria-labelledby="letherBtn" hidden>
+      <li><a href="bags.html" role="menuitem"><img class="dropdown-thumb" src="io1.png" alt="Bags" />RED</a></li>
+      <li><a href="straps.html" role="menuitem"><img class="dropdown-thumb" src="io2.png" alt="Straps" />GREEN</a></li>
+      <li><a href="accessories.html" role="menuitem"><img class="dropdown-thumb" src="io3.png" alt="Accessories" />BEACH</a></li>
+    </ul>
+  </div>
+
+  <!-- New third button: Thred (duplicate/alternative) -->
+  <div class="dropdown" id="thred2Dropdown">
+    <button class="dropdown-btn" id="thred2Btn" aria-haspopup="true" aria-expanded="false">
+       Thred
+    </button>
+    <ul class="dropdown-list" id="thred2List" role="menu" aria-labelledby="thred2Btn" hidden>
+      <li><a href="taprobane.html" role="menuitem"><img class="dropdown-thumb" src="io4.png" alt="Taprobane" />BEACH</a></li>
+      <li><a href="bi-fold.html" role="menuitem"><img class="dropdown-thumb" src="io5.png" alt="Bi-fold" />RED</a></li>
+      <li><a href="the-bat.html" role="menuitem"><img class="dropdown-thumb" src="io6.png" alt="The Bat" />GREEN</a></li>
+    </ul>
+  </div>
+
+</div>
+
+    <!-- payment gatway --------------------------------------------------------------------------------------) -->
+     <div class="pay">
+       <button class="img-btn" aria-haspopup="true" aria-expanded="false">
+         <img src="pay.png" alt="Menu" />
+       </button>
+     </div>
+
+       <!-- nav --------------------------------------------------------------------------------------) -->
+<!-- Navigation Menu Start -->
+<div class="nav">
+  <div class="badgem">
+    <a href="index.html" class="latest-integration-just">Zydhney</a>
+  </div>
+  <div class="nav-elements">
+    <div class="features-parent">
+      <a href="Utopia.html" class="latest-integration-just">Utopia</a>
+      <img class="caret-down-1-icon" alt="" src="caret-down 1.svg">
+    </div>
+    <a href="PORDUCTL.html" class="latest-integration-just">Products</a>
+    <div class="features-parent">
+      <div class="features-parent dropdown">
+        <div class="latest-integration-just">Wallets</div>
+        <img class="caret-down-1-icon" alt="" src="caret-down 2.svg">
+        <div class="dropdown-menu input">
+          <button class="dropdown-item value">Taprobane</button>
+          <button class="dropdown-item value">Bi-fold</button>
+          <button class="dropdown-item value">The Bat</button>
+        </div>
+      </div>
+    </div>
+    <div class="latest-integration-just">Blog</div>
+    <a href="aboutus.html" class="latest-integration-just">About Us</a>
+  </div>
+</div>
+<!-- Navigation Menu End -->
+<!-- Navigation Menu Start -->
+<div class="nav">
+  <div class="badgem">
+    <a href="index.html" class="latest-integration-just">Zydhney</a>
+  </div>
+  <div class="nav-elements">
+    <div class="features-parent">
+      <a href="Utopia.html" class="latest-integration-just">Utopia</a>
+      <img class="caret-down-1-icon" alt="" src="caret-down 1.svg">
+    </div>
+    <a href="PORDUCTL.html" class="latest-integration-just">Products</a>
+    <div class="features-parent">
+      <div class="features-parent dropdown">
+        <div class="latest-integration-just">Wallets</div>
+        <img class="caret-down-1-icon" alt="" src="caret-down 2.svg">
+        <div class="dropdown-menu input">
+          <button class="dropdown-item value">Taprobane</button>
+          <button class="dropdown-item value">Bi-fold</button>
+          <button class="dropdown-item value">The Bat</button>
+        </div>
+      </div>
+    </div>
+    <div class="latest-integration-just">Blog</div>
+    <a href="aboutus.html" class="latest-integration-just">About Us</a>
+  </div>
+</div>
+<!-- Navigation Menu End -->
+
+  </div>
+  </div>
+
+  <!-- insert: Gallery button (fixed bottom-left) and overlay outside .container so it's visible during the 4s delay -->
+  <button id="openGallery" class="gallery-btn" aria-haspopup="dialog" aria-expanded="false">GALLERY</button>
+
+  <div id="galleryOverlay" class="gallery-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="gallery-box" role="document">
+      <img id="galleryImage" class="gallery-img" src="" alt="Gallery image" />
+      <div class="gallery-controls">
+        <button id="prevBtn" type="button">Prev</button>
+        <div style="flex:1;text-align:center;color:#fff;font-weight:600" id="counter">1 / 1</div>
+        <button id="nextBtn" type="button">Next</button>
+      </div>
+      <div style="width:100%;display:flex;justify-content:flex-end;margin-top:6px;">
+        <button id="closeGallery" type="button" style="background:#c0392b;color:#fff;padding:8px 12px;border-radius:6px;border:none;">Back</button>
+      </div>
+    </div>
+  </div>
+
+    <div class="IMG"> 
+  <div class="container5">
+   
+    <!-- Image Slider -->
+    <div>
+      <div class="slider">
+        <img src="22.png" data-hover="22.png" alt="Wallet 1" class="active">
+        <img src="44.png" data-hover="44" alt="Wallet 2" class="second">
+        <img src="33.png" data-hover="33.png" alt="Wallet 3" class="third">
+      </div>
+
+      <!-- Controls -->
+      <div class="controls">
+        <button class="btn" onclick="prevSlide()">‹</button>
+        <button class="btn" onclick="nextSlide()">›</button>
+      </div>
+    </div>
+
+<!-- Fullscreen Overlay (hidden at start) -->
+<div class="lightbox" id="lightbox">
+  <span class="close">&times;</span>
+  <img id="lightboxImg" src="22.png" alt="Enlarged Image">
+</div>
+
+  </div>
+
+  
+</div>
+ 
+ <!-- small script to log if the image fails to load and show a placeholder
+      and to reveal content after 4 seconds while keeping the video playing -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // Customize the delay here (milliseconds)
+  var delayMs = 1000; // Change this value to your desired delay
+
+  var container = document.querySelector('.container');
+  if (container) {
+    container.classList.add('delayed-hide');
+    setTimeout(function () {
+      container.classList.remove('delayed-hide');
+      container.classList.add('visible');
+    }, delayMs);
+  }
+
+  var img = document.querySelector('img.po');
+  if (img) {
+    img.addEventListener('error', function () {
+      console.warn('Image failed to load:', this.src);
+      this.style.display = 'none';
+      var ph = document.createElement('div');
+      ph.textContent = 'Image not found';
+      ph.style.cssText = 'color:#fff;background:#c0392b;padding:6px;border-radius:3px;display:inline-block;';
+      this.parentNode && this.parentNode.insertBefore(ph, this.nextSibling);
+    });
+  }
+
+  // --- Gallery logic ---
+  var galleryBtn = document.getElementById('openGallery');
+  var overlay = document.getElementById('galleryOverlay');
+  var closeBtn = document.getElementById('closeGallery');
+  var nextBtn = document.getElementById('nextBtn');
+  var prevBtn = document.getElementById('prevBtn');
+  var imgEl = document.getElementById('galleryImage');
+  var counter = document.getElementById('counter');
+
+  // Provide your gallery image list here (relative paths). Replace with your files.
+  var galleryImages = [
+    './223.jpg',
+    './456.jpg',
+    './223.jpg'
+  ];
+
+  var idx = 0;
+  function showImage(i) {
+    if (!galleryImages.length) return;
+    idx = (i + galleryImages.length) % galleryImages.length;
+    imgEl.src = galleryImages[idx];
+    counter.textContent = (idx + 1) + ' / ' + galleryImages.length;
+  }
+
+  function openGallery() {
+    document.body.classList.add('gallery-open');
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden', 'false');
+    galleryBtn.setAttribute('aria-expanded', 'true');
+    showImage(0);
+  }
+  function closeGallery() {
+    document.body.classList.remove('gallery-open');
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
+    galleryBtn.setAttribute('aria-expanded', 'false');
+    // optionally clear src to stop loading
+    imgEl.src = '';
+  }
+
+  galleryBtn && galleryBtn.addEventListener('click', openGallery);
+  closeBtn && closeBtn.addEventListener('click', closeGallery);
+
+  nextBtn && nextBtn.addEventListener('click', function () { showImage(idx + 1); });
+  prevBtn && prevBtn.addEventListener('click', function () { showImage(idx - 1); });
+
+  // close on overlay click outside box
+  overlay && overlay.addEventListener('click', function (e) {
+    if (e.target === overlay) closeGallery();
+  });
+
+  // keyboard support: Esc to close, Left/Right to navigate
+  document.addEventListener('keydown', function (e) {
+    if (!overlay.classList.contains('open')) return;
+    if (e.key === 'Escape') closeGallery();
+    if (e.key === 'ArrowRight') showImage(idx + 1);
+    if (e.key === 'ArrowLeft') showImage(idx - 1);
+  });
+
+});
+</script>
+
+<!-- add mobile nav script after existing scripts -->
+<script>
+/* filepath: d:\Apps\my.html - mobile nav init (run after DOM ready) */
+(function ready(fn){
+  if (document.readyState !== 'loading') fn();
+  else document.addEventListener('DOMContentLoaded', fn);
+})(function(){
+  var t = document.getElementById('mobileNavToggle'),
+      o = document.getElementById('mobileNavOverlay'),
+      c = document.getElementById('mobileNavClose');
+
+  if (!t || !o) return;
+
+  function openMenu(){
+    o.classList.add('open');
+    o.setAttribute('aria-hidden','false');
+    t.setAttribute('aria-expanded','true');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMenu(){
+    o.classList.remove('open');
+    o.setAttribute('aria-hidden','true');
+    t.setAttribute('aria-expanded','false');
+    document.body.style.overflow = '';
+    o.querySelectorAll('.dropdown.open').forEach(function(d){
+      d.classList.remove('open');
+      var b = d.querySelector('button'); if (b) b.setAttribute('aria-expanded','false');
+    });
+  }
+
+  t.addEventListener('click', function(){ o.classList.contains('open') ? closeMenu() : openMenu(); });
+  c && c.addEventListener('click', closeMenu);
+  o.addEventListener('click', function(e){ if (e.target === o) closeMenu(); });
+
+  // dropdown toggle inside overlay (handles clicks on the button or its child elements)
+  o.addEventListener('click', function(e){
+    var btn = e.target.closest('.dropdown > button');
+    if (!btn) return;
+    var parent = btn.parentElement;
+    var isOpen = parent.classList.toggle('open');
+    var menu = parent.querySelector('.dropdown-menu');
+    if (menu) menu.setAttribute('aria-hidden', !isOpen);
+    btn.setAttribute('aria-expanded', isOpen);
+  });
+});
+</script>
+
+ <script>
+  const slides = document.querySelectorAll('.slider img');
+  let order = [0, 1, 2]; // order of images
+
+  // Product data for each image
+  const productData = [
+    {
+      title: "THAPROBANE",
+      description: "Crafted from premium full-grain leather, this classic wallet blends minimalist design with durability.",
+      price: "$98.99",
+      link: "#classic"
+    },
+    {
+      title: "THE BAT ",
+      description: "Bold and refined, the Red Edition wallet makes a statement while keeping essentials secure.",
+      price: "$109.99",
+      link: "#red"
+    },
+    {
+      title: "BI-FOLD",
+      description: "Elegant blue leather with timeless craftsmanship for everyday sophistication.",
+      price: "$89.99",
+      link: "#blue"
+    }
+  ];
+
+  // Hover image mapping
+  const hoverImages = [
+    "hover1.png", // hover for image 1
+    "hover2.png", // hover for image 2
+    "hover3.png"  // hover for image 3
+  ];
+
+  // Store original images
+  const originalImages = Array.from(slides).map(img => img.src);
+
+  // Add hover + mobile tap effect
+  slides.forEach((img, index) => {
+    let isToggled = false;
+
+    // Desktop hover
+    img.addEventListener("mouseenter", () => {
+      img.dataset.original = img.src;
+      img.src = hoverImages[index];
+    });
+
+    img.addEventListener("mouseleave", () => {
+      img.src = originalImages[index];
+    });
+
+    // Mobile tap (toggle effect)
+    img.addEventListener("click", () => {
+      if (!isToggled) {
+        img.src = hoverImages[index];
+        isToggled = true;
+      } else {
+        img.src = originalImages[index];
+        isToggled = false;
+      }
+    });
+  });
+
+  function updateSlides() {
+    slides.forEach(slide => slide.className = "");
+
+    slides[order[0]].classList.add("active");  
+    slides[order[1]].classList.add("second");  
+    slides[order[2]].classList.add("third");   
+
+    // Update text content
+    const currentData = productData[order[0]];
+    document.getElementById("product-title").textContent = currentData.title;
+    document.getElementById("product-description").textContent = currentData.description;
+    document.getElementById("product-price").textContent = currentData.price;
+    // Always link to my.html
+    document.getElementById("product-link").href = "my.html";
+  }
+
+  function nextSlide() {
+    order.push(order.shift()); // rotate left
+    updateSlides();
+  }
+
+  function prevSlide() {
+    order.unshift(order.pop()); // rotate right
+    updateSlides();
+  }
+
+  updateSlides();
+  
+</script>
+
+<script>
+// Select all slider images
+const sliderImages = document.querySelectorAll('.slider img');
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const closeBtn = document.querySelector('.lightbox .close');
+
+// When image is clicked → open lightbox
+sliderImages.forEach(img => {
+  img.addEventListener('click', () => {
+    lightbox.style.display = 'flex';
+    lightboxImg.src = img.src;
+  });
+});
+
+// Close button
+closeBtn.addEventListener('click', () => {
+  lightbox.style.display = 'none';
+});
+
+// Close on background click
+lightbox.addEventListener('click', (e) => {
+  if (e.target === lightbox) {
+    lightbox.style.display = 'none';
+  }
+});
+</script>
+
+<!-- insert mobile nav toggle + overlay so the script finds them -->
+<button id="mobileNavToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNavOverlay">
+  <span class="bar" aria-hidden="true"></span>
+</button>
+
+<div id="mobileNavOverlay" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="mobile-nav-panel" role="presentation">
+    <nav class="mobile-nav" role="navigation" aria-label="Mobile menu">
+      <a class="nav-item" href="index.html">Zydhney</a>
+      <a class="nav-item" href="Utopia.html">Utopia</a>
+      <a class="nav-item" href="PORDUCTL.html">Products</a>
+
+      <div class="dropdown">
+        <button class="nav-item" type="button" aria-expanded="false">Wallets <span class="caret">▾</span></button>
+        <div class="dropdown-menu" role="menu" aria-hidden="true">
+          <a class="nav-item" href="product.html">Taprobane</a>
+          <a class="nav-item" href="product.html">Bi-fold</a>
+          <a class="nav-item" href="product.html">The Bat</a>
+        </div>
+      </div>
+
+      <a class="nav-item" href="lp.html">Privacy Policy</a>
+      <a class="nav-item" href="tc.html">Terms &amp; Conditions</a>
+      <a class="nav-item" href="aboutus.html">About Us</a>
+
+      <button id="mobileNavClose" class="close-btn">Close</button>
+    </nav>
+  </div>
+</div>
+
+<!-- add small dropdown toggle script (keeps things lightweight) -->
+<script>
+  (function(){
+    function toggle(listEl, btn){
+      const isHidden = listEl.hasAttribute('hidden');
+      // close any open dropdowns first
+      document.querySelectorAll('.dropdown-list').forEach(d=> {
+        d.setAttribute('hidden','');
+        const b = document.querySelector('#' + d.id.replace('List','Btn'));
+        if(b) b.setAttribute('aria-expanded','false');
+      });
+      if(isHidden){
+        listEl.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded','true');
+        // focus first menuitem for keyboard users
+        const first = listEl.querySelector('a');
+        if(first) first.focus();
+      } else {
+        listEl.setAttribute('hidden','');
+        btn.setAttribute('aria-expanded','false');
+      }
+    }
+    // wire buttons
+    [['thredBtn','thredList'], ['letherBtn','letherList'], ['thred2Btn','thred2List']].forEach(ids=>{
+      const btn = document.getElementById(ids[0]);
+      const list = document.getElementById(ids[1]);
+      if(!btn || !list) return;
+      btn.addEventListener('click', function(e){
+        e.stopPropagation();
+        toggle(list, btn);
+      });
+      // close on Escape
+      btn.addEventListener('keydown', function(e){
+        if(e.key === 'Escape') { list.setAttribute('hidden',''); btn.setAttribute('aria-expanded','false'); btn.focus(); }
+      });
+    });
+    // close when clicking outside
+    document.addEventListener('click', function(){
+      document.querySelectorAll('.dropdown-list').forEach(d=> d.setAttribute('hidden',''));
+      document.querySelectorAll('.dropdown-btn').forEach(b=> b.setAttribute('aria-expanded','false'));
+    });
+    // close on Escape globally
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape'){
+        document.querySelectorAll('.dropdown-list').forEach(d=> d.setAttribute('hidden',''));
+        document.querySelectorAll('.dropdown-btn').forEach(b=> b.setAttribute('aria-expanded','false'));
+      }
+    });
+  })();
+</script>
+<script>
+  // toggle side dropdowns
+  document.querySelectorAll('.dropdown-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetList = document.getElementById(btn.getAttribute('aria-controls')) 
+                      || btn.nextElementSibling;
+
+      // close all dropdowns first
+      document.querySelectorAll('.dropdown-list').forEach(list => {
+        list.classList.remove('open');
+      });
+
+      // open this one
+      targetList.classList.add('open');
+    });
+  });
+
+  // close on outside click
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.dropdown')) {
+      document.querySelectorAll('.dropdown-list').forEach(list => {
+        list.classList.remove('open');
+      });
+    }
+  });
+</script>
+
+
+  </body>
+</html>
